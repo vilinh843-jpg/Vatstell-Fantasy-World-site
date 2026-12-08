@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vatstell Fantasy World — Cổng Mạo Hiểm Giả &amp; Google AI Studio Text-RPG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#setup" class="brand" data-tab-link="setup">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7v10l8 5 8-5V7l-8-5z"/><path d="M12 22V12"/><path d="M20 7l-8 5-8-5"/></svg>
+        </span>
+        <div>
+          <div class="brand-title">VATSTELL</div>
+          <div class="brand-sub">Sổ Tay Mạo Hiểm Giả · Text-RPG</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Điều hướng chính">
+        <button class="nav-btn active" role="tab" aria-selected="true" data-tab="setup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7l3-7z"/></svg>
+          Khởi Đầu &amp; Copy
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="builder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Tạo Nhân Vật
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="backstory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Thế Giới Quan
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Hướng Dẫn Chơi
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="previews">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Thẻ HTML AI Studio
+        </button>
+        <button class="nav-btn" role="tab" aria-selected="false" data-tab="migration">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Chuyển Phòng Chat
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TAB 1: SETUP & COPY -->
+    <section id="tab-setup" class="tab-section active" role="tabpanel">
+      <div class="journal-card hero-card">
+        <div>
+          <p class="overline">Hội Mạo Hiểm Giả Vatstell · Kỷ Nguyên 422</p>
+          <h1>Thế Giới Mở Text-RPG Kỳ Ảo Cho Google AI Studio</h1>
+          <p class="lead">
+            Lấy cảm hứng từ <em>Mushoku Tensei: Jobless Reincarnation — Quest of Memories</em>: Ma Pháp 7 bậc, Tam Đại Kiếm Phái, Tổ Đội &amp; Độ Thân Thiết, Mê Cung sinh tồn, hai nhánh cơ chế sâu <strong>Isekai</strong> vs <strong>Tensei</strong> cùng thẻ Thông Báo Hệ Thống HTML giấy da chạy mượt không cần JavaScript.
+          </p>
+          <div class="btn-row">
+            <button id="btn-copy-all" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy System Instructions (All-in-One)
+            </button>
+            <button id="btn-download-all" class="btn btn-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Tải ai-studio-all-in-one.md
+            </button>
+            <button class="btn btn-ghost" data-tab-link="builder">Mở Trình Tạo Nhân Vật</button>
+          </div>
+        </div>
+
+        <div class="meta-box">
+          <div class="meta-stat-grid">
+            <div class="meta-stat"><span>Dung lượng System Prompt</span><strong id="meta-chars">—</strong></div>
+            <div class="meta-stat"><span>Ước tính Token</span><strong id="meta-tokens">—</strong></div>
+            <div class="meta-stat"><span>Nhánh Khởi Đầu</span><strong>Isekai · Tensei</strong></div>
+            <div class="meta-stat"><span>Lệnh HTML AI Studio</span><strong>5 Bảng + Toast</strong></div>
+          </div>
+          <p style="margin:0;font-size:14.5px;color:var(--ink-muted)">
+            Dán file <code>ai-studio-all-in-one.md</code> vào ô <strong>System Instructions</strong> trên Google AI Studio (khuyên dùng Gemini Pro / Flash), kèm <code>&lt;character_profile&gt;</code> tạo từ tab bên cạnh.
+          </p>
+        </div>
+      </div>
+
+      <div class="journal-card">
+        <h2>3 Bước Bước Vào Vatstell</h2>
+        <div class="grid-3">
+          <div class="sub-card">
+            <div class="step-num">BƯỚC 01 · NẠP LUẬT THẾ GIỚI</div>
+            <h3>Copy System Instructions</h3>
+            <p>Bấm nút <strong>Copy System Instructions</strong> ở trên rồi dán toàn bộ vào mục <em>System Instructions</em> của Google AI Studio.</p>
+          </div>
+          <div class="sub-card">
+            <div class="step-num">BƯỚC 02 · CHỌN ISEKAI HOẶC TENSEI</div>
+            <h3>Tạo Hồ Sơ Nhân Vật XML</h3>
+            <p>Sang tab <strong>Tạo Nhân Vật</strong>, chọn nhánh <em>Tensei</em> (tái sinh luyện Ma Lực sớm) hoặc <em>Isekai</em> (dịch chuyển nguyên thân), tung xúc xắc và dán khối <code>&lt;character_profile&gt;</code> xuống cuối System Instructions.</p>
+          </div>
+          <div class="sub-card">
+            <div class="step-num">BƯỚC 03 · PHIÊU LƯU TỰ DO</div>
+            <h3>Nhắn "Bắt đầu" &amp; Dùng Lệnh</h3>
+            <p>Mở khung chat sạch và nhắn <strong>Bắt đầu</strong>. Dùng <code>/status</code>, <code>/map</code>, <code>/party</code>, <code>/quest</code>, <code>/shop</code> để mở Sổ Tay HTML tương tác bất cứ lúc nào.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="journal-card">
+        <h2>So Sánh Hai Nhánh Cơ Chế: Tensei vs Isekai</h2>
+        <div class="grid-2">
+          <div class="sub-card">
+            <h3>Tensei (転生 — Chuyển Sinh / Tái Sinh)</h3>
+            <ul>
+              <li>Chết kiếp trước và sinh ra làm trẻ nhỏ tại Vatstell (giữ bí mật ký ức tiền kiếp).</li>
+              <li><strong>Tích Lũy Ma Lực Sớm:</strong> Luyện cạn MP trước tuổi 10 tăng vĩnh viễn Max MP.</li>
+              <li><strong>Vô Vịnh Ma Pháp (Chantless):</strong> Có thể học niệm phép không lời từ thuở ấu thơ.</li>
+              <li>Thông thạo <strong>100%</strong> ngôn ngữ mẹ đẻ, có gia đình &amp; bối cảnh bản địa rõ ràng.</li>
+            </ul>
+          </div>
+          <div class="sub-card">
+            <h3>Isekai (異世界 — Dịch Chuyển / Triệu Hồi)</h3>
+            <ul>
+              <li>Bị kéo sang Vatstell bằng nguyên thân &amp; độ tuổi thật qua Khe Nứt / Ma Trận Triệu Hồi.</li>
+              <li><strong>Rào Cản Ngôn Ngữ (0%):</strong> Phải tự học từ vựng, ra dấu hoặc tìm Nhẫn Phiên Dịch.</li>
+              <li><strong>Dị Ứng Ma Lực:</strong> Khởi đầu không niệm phép thường được; phát triển theo hướng <em>Ma Cụ, Ma Trận Triệu Hồi, Giả Kim</em> hoặc rèn <em>Đấu Khí (Touki)</em>.</li>
+              <li>Giữ <strong>1–3 vật phẩm hiện đại</strong> và thưởng <code>+3</code> kiểm tra tri thức khoa học/cơ khí.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHARACTER BUILDER -->
+    <section id="tab-builder" class="tab-section" role="tabpanel">
+      <div class="journal-card">
+        <p class="overline">Trình Khởi Tạo Hồ Sơ XML</p>
+        <h2>Tạo Hồ Sơ Nhân Vật Vatstell</h2>
+        <p class="lead">Chọn nhánh <strong>Tensei</strong> hoặc <strong>Isekai</strong>, tung xúc xắc <code>1d6 + 6</code> công bằng và copy thẳng khối <code>&lt;character_profile&gt;</code> dán xuống cuối System Instructions.</p>
+
+        <div class="mode-switch" role="radiogroup" aria-label="Chọn nhánh khởi đầu">
+          <button type="button" class="mode-option selected" data-origin="Tensei" aria-checked="true">
+            <strong>Tensei (転生 — Chuyển Sinh)</strong>
+            <span>Lớn lên từ nhỏ · Tích lũy Max MP sớm · Cơ hội mở Vô Vịnh Ma Pháp · 100% ngôn ngữ mẹ đẻ</span>
+          </button>
+          <button type="button" class="mode-option" data-origin="Isekai" aria-checked="false">
+            <strong>Isekai (異世界 — Dịch Chuyển)</strong>
+            <span>Nguyên thân từ thế giới khác · Rào cản ngôn ngữ 0% · Dị ứng Ma Lực · Giữ vật phẩm hiện đại</span>
+          </button>
+        </div>
+
+        <div class="builder-layout">
+          <form id="char-form" class="form-grid" autocomplete="off">
+            <div class="field">
+              <label for="f-name">Tên nhân vật</label>
+              <input id="f-name" type="text" value="Aelric Greyrat" />
+            </div>
+            <div class="field">
+              <label for="f-gender">Giới tính</label>
+              <select id="f-gender">
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-race">Chủng tộc</label>
+              <select id="f-race">
+                <option value="Nhân Tộc">Nhân Tộc (+1 Trí, +1 Ý Chí)</option>
+                <option value="Ma Tộc">Ma Tộc (+2 Ma, +1 Thể, -1 Thân)</option>
+                <option value="Thú Tộc">Thú Tộc (+2 Thân, +1 Thể, -1 Ma)</option>
+                <option value="Tinh Linh">Tinh Linh (+2 Ma, +1 Thân, -1 Thể)</option>
+                <option value="Người Lùn">Người Lùn (+2 Thể, +1 Ý Chí, -1 Thân)</option>
+                <option value="Long Tộc Bán Huyết">Long Tộc Bán Huyết (+2 Ý Chí, +1 Ma, -1 Trí)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-mode">Độ khó thế giới</label>
+              <select id="f-mode">
+                <option value="Chuẩn">Chuẩn (Khuyên dùng)</option>
+                <option value="Dễ">Dễ (Tiêu Dao)</option>
+                <option value="Ác Mộng">Ác Mộng (Khắc nghiệt)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-age">Tuổi bắt đầu</label>
+              <input id="f-age" type="number" min="5" max="60" value="5" />
+            </div>
+            <div class="field">
+              <label for="f-loc">Điểm xuất phát (Lục Địa)</label>
+              <select id="f-loc">
+                <option value="Trung Tâm Lục Địa > Làng Buena (Lãnh địa Fittoa)">Trung Tâm Lục Địa — Làng Buena (Fittoa)</option>
+                <option value="Trung Tâm Lục Địa > Thành phố Ma Pháp Ranoa-Vatstell">Trung Tâm Lục Địa — Thành phố Ranoa-Vatstell</option>
+                <option value="Ma Giới Lục Địa > Thành phố Rikarisu">Ma Giới Lục Địa — Thành phố Rikarisu</option>
+                <option value="Thánh Quốc Millis-Sol > Thánh Đô Millishion">Thánh Quốc Millis-Sol — Thánh Đô Millishion</option>
+                <option value="Hoang Mạc Begaritt > Thành phố Ốc Đảo Rapan">Hoang Mạc Begaritt — Ốc Đảo Rapan</option>
+              </select>
+            </div>
+
+            <!-- Tensei-only fields -->
+            <div class="field tensei-only">
+              <label for="f-past-job">Nghề nghiệp kiếp trước (Bí mật)</label>
+              <input id="f-past-job" type="text" value="Kỹ sư phần mềm &amp; người yêu sách giả tưởng" />
+            </div>
+            <div class="field tensei-only">
+              <label for="f-magic">Hệ Ma Pháp / Kiếm Phái khởi đầu</label>
+              <select id="f-magic">
+                <option value="Thủy (Sơ cấp) · Kiếm Thần Phái (Nhập môn)">Ma Pháp Thủy + Kiếm Thần Phái</option>
+                <option value="Hỏa (Sơ cấp) · Bắc Thần Phái (Nhập môn)">Ma Pháp Hỏa + Bắc Thần Phái</option>
+                <option value="Thổ (Sơ cấp) · Thủy Thần Phái (Nhập môn)">Ma Pháp Thổ + Thủy Thần Phái</option>
+                <option value="Phong (Sơ cấp) · Trị Liệu (Sơ cấp)">Ma Pháp Phong + Trị Liệu</option>
+              </select>
+            </div>
+
+            <!-- Isekai-only fields -->
+            <div class="field isekai-only" style="display:none">
+              <label for="f-arrival">Nguyên nhân dịch chuyển</label>
+              <select id="f-arrival">
+                <option value="Khe Nứt Đại Tai Họa Ma Lực">Khe Nứt Đại Tai Họa Ma Lực</option>
+                <option value="Ma Trận Triệu Hồi Cổ Đại thất bại">Ma Trận Triệu Hồi Cổ Đại thất bại</option>
+                <option value="Cổng Dịch Chuyển Không Gian ẩn">Cổng Dịch Chuyển Không Gian ẩn</option>
+              </select>
+            </div>
+            <div class="field isekai-only" style="display:none">
+              <label for="f-modern-items">Vật phẩm hiện đại mang theo (1–3 món)</label>
+              <input id="f-modern-items" type="text" value="Ba lô dã ngoại, Dao đa năng Thụy Sĩ, Sổ tay kỹ thuật" />
+            </div>
+
+            <div class="field full">
+              <label for="f-appearance">Ngoại hình &amp; Dấu ấn</label>
+              <input id="f-appearance" type="text" value="Tóc nâu hạt dẻ, mắt xanh xám trầm tĩnh hơn tuổi thật" />
+            </div>
+            <div class="field full">
+              <label for="f-backstory">Tiểu sử &amp; Động cơ</label>
+              <textarea id="f-backstory">Muốn sống trọn vẹn cuộc đời thứ hai tại Vatstell, tự rèn luyện Ma Pháp và lập một Tổ Đội đáng tin cậy khám phá Lục Đại Lục.</textarea>
+            </div>
+            <div class="field full">
+              <label for="f-secrets">Bí mật OOC (NPC tuyệt đối không tự biết)</label>
+              <input id="f-secrets" type="text" value="Giữ trọn ký ức từ Trái Đất hiện đại và nỗi ân hận của kiếp trước" />
+            </div>
+
+            <div class="field full">
+              <div class="btn-row" style="justify-content:space-between">
+                <label style="margin:0">5 Chỉ Số Khởi Đầu (<code>1d6 + 6</code> + thưởng Chủng Tộc)</label>
+                <button type="button" id="btn-roll" class="btn btn-gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="8.5" cy="15.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/></svg>
+                  Tung Lại Xúc Xắc (1d6+6)
+                </button>
+              </div>
+              <div class="stat-roller" id="stat-display"></div>
+            </div>
+          </form>
+
+          <div>
+            <h3 style="margin-bottom:8px">Khối XML <code>&lt;character_profile&gt;</code></h3>
+            <pre id="xml-preview" class="xml-output"></pre>
+            <div class="btn-row">
+              <button type="button" id="btn-copy-xml" class="btn btn-primary" style="width:100%">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Khối &lt;character_profile&gt;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORLD BACKSTORY -->
+    <section id="tab-backstory" class="tab-section" role="tabpanel">
+      <div class="journal-card">
+        <div class="reader-toolbar">
+          <div>
+            <p class="overline" style="margin-bottom:2px">Tài Liệu Người Chơi · Không Spoiler</p>
+            <h2 style="margin:0">Bối Cảnh Thế Giới Vatstell</h2>
+          </div>
+          <input id="search-backstory" class="search-input" type="search" placeholder="Tìm lục địa, Ma Pháp, Kiếm Phái..." aria-label="Tìm trong Thế Giới Quan" />
+        </div>
+        <div class="reader-layout">
+          <aside class="toc-box">
+            <h4>Mục Lục</h4>
+            <ul id="toc-backstory" class="toc-list"></ul>
+          </aside>
+          <article id="body-backstory" class="md-body"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLAYER GUIDE -->
+    <section id="tab-guide" class="tab-section" role="tabpanel">
+      <div class="journal-card">
+        <div class="reader-toolbar">
+          <div>
+            <p class="overline" style="margin-bottom:2px">Cẩm Nang Thực Chiến</p>
+            <h2 style="margin:0">Hướng Dẫn Người Chơi</h2>
+          </div>
+          <input id="search-guide" class="search-input" type="search" placeholder="Tìm lệnh /status, Isekai, Mê Cung..." aria-label="Tìm trong Hướng Dẫn" />
+        </div>
+        <div class="reader-layout">
+          <aside class="toc-box">
+            <h4>Mục Lục</h4>
+            <ul id="toc-guide" class="toc-list"></ul>
+          </aside>
+          <article id="body-guide" class="md-body"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE AI STUDIO HTML PREVIEWS -->
+    <section id="tab-previews" class="tab-section" role="tabpanel">
+      <div class="journal-card">
+        <p class="overline">100% HTML + CSS Thuần · Không JavaScript</p>
+        <h2>Xem Trước Thẻ Thông Báo Hệ Thống Google AI Studio</h2>
+        <p class="lead">Toàn bộ các thẻ dưới đây dùng <code>&lt;details&gt;</code> và <code>:checked ~</code> thuần CSS nên bấm chuyển Tab và gập/mở mượt mà ngay trong khung chat Google AI Studio.</p>
+
+        <div id="preview-pills" class="preview-pills"></div>
+        <p id="preview-desc" style="margin:0 0 12px;color:var(--ink-muted)"></p>
+
+        <div id="preview-stage" class="preview-stage"></div>
+
+        <div class="btn-row">
+          <button id="btn-toggle-code" class="btn btn-gold">Xem Mã HTML Thuần</button>
+          <button id="btn-copy-preview" class="btn btn-ghost">Copy Mẫu HTML Này</button>
+        </div>
+        <pre id="preview-code" class="xml-output" style="display:none;margin-top:12px"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 6: CHAT MIGRATION -->
+    <section id="tab-migration" class="tab-section" role="tabpanel">
+      <div class="journal-card">
+        <p class="overline">Bảo Toàn 100% Ký Ức &amp; Tường Lửa Nhận Thức</p>
+        <h2>Lệnh Chuyển Sinh Phòng Chat Mới (10 Mục)</h2>
+        <p class="lead">Khi phiên chat trên AI Studio dài quá 50–100 lượt, dùng hai prompt bên dưới để di trú sang phòng mới mà không mất chỉ số, Tổ Đội, tầng Mê Cung hay ranh giới ĐÃ BIẾT / CHƯA BIẾT của từng NPC.</p>
+        <div class="btn-row" style="margin-bottom:20px">
+          <button id="btn-copy-mig-1" class="btn btn-primary">Copy Phần 1 — Dán Cuối Phòng Cũ</button>
+          <button id="btn-copy-mig-2" class="btn btn-gold">Copy Phần 2 — Dán Đầu Phòng Mới</button>
+        </div>
+        <article id="body-migration" class="md-body"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Vatstell Fantasy World — Open-World Text-RPG Companion Portal · Static HTML/CSS/JS (Zero-Build · GitHub Pages Ready)
+  </footer>
+
+  <div id="toast" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
