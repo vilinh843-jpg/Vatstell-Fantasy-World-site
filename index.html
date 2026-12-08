@@ -527,6 +527,105 @@ body.night-mode .path-card.tensei { background: linear-gradient(180deg, #271E19,
 body.night-mode .path-card.isekai { background: linear-gradient(180deg, #241F1B, #1A2634); }
 body.night-mode .btn-parchment { background: #33271E; color: #F2E6CE; }
 
+/* 3-Step Onboarding Strip, Sample Turn & Quick Commands */
+.onboard-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.onboard-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--parchment-page);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-md);
+}
+.onboard-num {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFF9EC;
+  background: var(--wax);
+  border: 1px solid var(--brass-soft);
+  border-radius: 6px;
+  padding: 4px 9px;
+  flex-shrink: 0;
+}
+.onboard-step strong { display: block; font-size: 16px; margin-bottom: 2px; }
+.onboard-step span { font-size: 14.5px; color: var(--ink-muted); line-height: 1.45; }
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 16px;
+}
+.sample-pane {
+  background: var(--parchment-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 16px 18px;
+}
+.sample-pane.gm { border-left: 4px solid var(--wax); }
+.sample-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--leather-900);
+  color: var(--brass-soft);
+  margin-bottom: 8px;
+}
+.sample-pane p { margin: 0 0 8px; font-size: 15.5px; }
+.sample-pane p:last-child { margin-bottom: 0; }
+.sample-dice {
+  display: inline-block;
+  background: rgba(142, 36, 36, 0.12);
+  color: var(--wax);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin: 4px 0 8px;
+}
+
+.cmd-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.cmd-pill {
+  text-align: left;
+  padding: 10px 12px;
+  min-height: 54px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--parchment-inset);
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.cmd-pill:hover { border-color: var(--wax); background: var(--parchment-page); }
+.cmd-pill code { display: block; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--wax); }
+.cmd-pill span { display: block; font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+body.night-mode .sample-dice { background: rgba(201, 155, 59, 0.18); color: var(--brass-soft); }
+body.night-mode .cmd-pill code { color: var(--brass-soft); }
+
+@media (max-width: 960px) {
+  .onboard-strip, .sample-grid { grid-template-columns: 1fr; }
+  .cmd-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 720px) {
   .atlas-places, .quiz-grid { grid-template-columns: 1fr; }
 }
@@ -931,6 +1030,21 @@ body.night-mode .btn-parchment { background: #33271E; color: #F2E6CE; }
         </div>
       </div>
 
+      <div class="onboard-strip" aria-label="Lộ trình 3 bước bắt đầu">
+        <div class="onboard-step">
+          <span class="onboard-num">01</span>
+          <div><strong>Chọn Nhánh &amp; Lục Địa</strong><span>Làm Trắc nghiệm 30s hoặc bấm xem Bản Đồ 6 Lục Địa bên dưới.</span></div>
+        </div>
+        <div class="onboard-step">
+          <span class="onboard-num">02</span>
+          <div><strong>Tạo &amp; Copy Hồ Sơ</strong><span>Vào tab Tạo Nhân Vật (hoặc bấm Preset 1-Click) rồi copy hồ sơ.</span></div>
+        </div>
+        <div class="onboard-step">
+          <span class="onboard-num">03</span>
+          <div><strong>Dán Vào Chat &amp; Chơi</strong><span>Gửi hồ sơ làm tin nhắn đầu tiên rồi nhắn <code>Bắt đầu</code> để nhập vai tự do.</span></div>
+        </div>
+      </div>
+
       <div class="grimoire-card">
         <p class="section-overline">Hai Nhánh Định Mệnh · Cơ Chế Hoàn Toàn Khác Biệt</p>
         <h2>Chọn Con Đường Bước Vào Vatstell</h2>
@@ -1184,6 +1298,23 @@ body.night-mode .btn-parchment { background: #33271E; color: #F2E6CE; }
 
     <!-- TAB 4: PLAYER GUIDE -->
     <section id="tab-guide" class="tab-section" role="tabpanel">
+      <div class="grimoire-card">
+        <p class="section-overline">Dành Cho Người Mới · Hình Dung Trong 15 Giây</p>
+        <h2>Ví Dụ 1 Lượt Chơi Mẫu (Input → Phản Hồi Quản Trò)</h2>
+        <p class="lead">Bạn chỉ cần viết hành động và lời thoại bằng tiếng Việt tự nhiên — không có nút A/B gò bó, mọi đòn đánh và kiểm tra đều tung xúc xắc <code>1d20</code> công khai.</p>
+        <div class="format-tabs" style="max-width:440px;margin-bottom:14px">
+          <button type="button" class="fmt-btn active" data-sample="tensei">Mẫu Nhánh Tensei (Tập Phép)</button>
+          <button type="button" class="fmt-btn" data-sample="isekai">Mẫu Nhánh Isekai (Rào Cản Ngôn Ngữ)</button>
+        </div>
+        <div id="sample-turn-box" class="sample-grid"></div>
+      </div>
+
+      <div class="grimoire-card">
+        <p class="section-overline">Sổ Tay Bấm Là Copy · Dùng Ngay Khi Đang Chơi</p>
+        <h2>Bảng Lệnh Nhanh (1-Click Copy)</h2>
+        <div id="quick-cmd-grid" class="cmd-grid"></div>
+      </div>
+
       <div class="grimoire-card">
         <div class="reader-toolbar">
           <div>
@@ -2122,6 +2253,73 @@ window.VATSTELL_DATA = {
     });
   }
 
+  // --- Sample Turn Preview & Quick Command Copy Pills ---
+  const SAMPLE_TURNS = {
+    tensei: {
+      input: "Ta lẻn ra khoảng sân sau nhà, mở Sách Nhập Môn Ma Pháp đặt trên gốc cây rồi tập trung nén một quả Thủy Cầu nhỏ bằng nắm tay mà không đọc thần chú, cố gắng giữ nó xoay tròn đến khi gần cạn ma lực.",
+      gmDice: "[1d20(15) + Trí(5) = 20 >= DC 14 | Tập Vô Vịnh Thủy: Thành công! +20 Max MP vĩnh viễn]",
+      gmText: "Ánh sáng xanh lam khẽ rung lên giữa hai lòng bàn tay nhỏ bé của Aelric. Không một câu thần chú nào vang lên — không khí ẩm lạnh tụ lại, xoay thành một khối nước trong vắt lơ lửng cách mặt đất nửa tấc trước khi vỡ òa tưới ướt vạt áo vải. Từ hiên gỗ phía sau, tiếng bước chân nặng nề khựng lại; giọng người cha trầm xuống đầy kinh ngạc: \"Aelric... con vừa làm phép mà không niệm chú sao?\""
+    },
+    isekai: {
+      input: "Ta lùi lại một bước, giơ hai bàn tay trống không lên ngang ngực để chứng tỏ không có ác ý, rồi chỉ vào chai nước trong ba lô và chỉ lên miệng mình, lắng nghe kỹ xem người lính gác cổng phát âm từ đó thế nào.",
+      gmDice: "[1d20(13) + Trí(5) = 18 >= DC 12 | Học Nhân Ngữ thực địa: lang_human 0% → 8%]",
+      gmText: "Gã lính gác cổng thành Roa cau mày nhìn chiếc áo khoác vải lạ hoắc trên người Minh Quân, bàn tay phải vẫn đặt hờ trên chuôi đoản kiếm. Thấy cậu chỉ vào chai nhựa trong suốt kỳ dị, hắn hừ khẽ một tiếng, hất cằm về phía giếng đá cạnh bốt gác rồi gằn chậm từng âm tiết xa lạ: \"A-qua... Mi-zu?\" — không, là âm cổ vùng Trung Tâm: \"Mizu?\" Đồng đội gác cùng bên cạnh liếc sang đầy nghi hoặc: \"Kẻ lưu lạc sau Đại Tai Họa nữa à? Sao ăn mặc quái thế?\""
+    }
+  };
+
+  function renderSampleTurn(key) {
+    const box = document.getElementById("sample-turn-box");
+    if (!box) return;
+    const s = SAMPLE_TURNS[key] || SAMPLE_TURNS.tensei;
+    document.querySelectorAll("[data-sample]").forEach((b) => b.classList.toggle("active", b.dataset.sample === key));
+    box.innerHTML = `
+      <div class="sample-pane">
+        <span class="sample-tag">Bạn Gõ Vào Khung Chat</span>
+        <p>${escapeHtml(s.input)}</p>
+      </div>
+      <div class="sample-pane gm">
+        <span class="sample-tag">Quản Trò Phản Hồi (Rút Gọn)</span>
+        <div class="sample-dice">${escapeHtml(s.gmDice)}</div>
+        <p>${escapeHtml(s.gmText)}</p>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll("[data-sample]").forEach((btn) => {
+    btn.addEventListener("click", () => renderSampleTurn(btn.dataset.sample));
+  });
+
+  const QUICK_CMDS = [
+    ["/status", "Thẻ nhân vật & chỉ số"],
+    ["/map", "Bản đồ 6 Lục Địa"],
+    ["/party", "Sổ Tổ Đội & Bond"],
+    ["/quest", "Ủy thác & Mê Cung"],
+    ["/shop", "Quầy giao dịch"],
+    ["/camp", "Lửa trại & nấu ăn"],
+    ["/grimoire", "Sổ phép & Bách quái"],
+    ["/letter", "Thư tay & Cáo thị"],
+    ["/tua 1 năm", "Tua thời gian / tuổi"],
+    ["/recap", "Tóm tắt tình hình"],
+    ["/length 2", "Chỉnh độ dài lượt"],
+    ["/dark nhẹ", "Chỉnh độ tăm tối"]
+  ];
+
+  function renderQuickCmds() {
+    const el = document.getElementById("quick-cmd-grid");
+    if (!el) return;
+    el.innerHTML = QUICK_CMDS.map(([cmd, desc]) => `
+      <button type="button" class="cmd-pill" data-qcmd="${escapeHtml(cmd)}">
+        <code>${escapeHtml(cmd)}</code>
+        <span>${escapeHtml(desc)}</span>
+      </button>
+    `).join("");
+    el.querySelectorAll("[data-qcmd]").forEach((b) => {
+      b.addEventListener("click", () => copyTextWithFallback(b.dataset.qcmd, `Đã copy lệnh ${b.dataset.qcmd}!`));
+    });
+  }
+
+  renderSampleTurn("tensei");
+  renderQuickCmds();
   renderQuiz();
   renderVault();
   renderAtlas("trung_tam");
