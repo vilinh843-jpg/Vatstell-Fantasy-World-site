@@ -367,13 +367,71 @@ h3 { font-size: 22px; margin-bottom: 8px; }
 }
 .path-list li { margin-bottom: 6px; }
 
-/* Atlas Cards */
+/* Atlas Interactive Cards */
 .atlas-card {
   background: var(--parchment-inset);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   border-top: 3px solid var(--brass-dark);
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 16px 18px;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.atlas-card:hover { border-color: var(--brass-dark); background: #FFFBF0; }
+.atlas-card.active {
+  border-color: var(--wax);
+  border-top-color: var(--wax);
+  background: #FFFDF7;
+  box-shadow: 0 4px 14px rgba(142, 36, 36, 0.14);
+}
+
+.atlas-detail {
+  margin-top: 18px;
+  background: linear-gradient(180deg, #FFFDF8, var(--parchment-inset));
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--wax);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.atlas-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.atlas-places {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.atlas-place {
+  background: var(--parchment-page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.pillar-card {
+  background: var(--parchment-inset);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 18px 20px;
+}
+.pillar-card p { margin: 0; font-size: 15.5px; color: var(--ink-muted); }
+
+@media (max-width: 720px) {
+  .atlas-places { grid-template-columns: 1fr; }
 }
 
 .atlas-top {
@@ -813,38 +871,28 @@ h3 { font-size: 22px; margin-bottom: 8px; }
       </div>
 
       <div class="grimoire-card">
-        <p class="section-overline">Địa Lý Lục Đại Lục</p>
-        <h2>Bản Đồ Sơ Lược Thế Giới Vatstell</h2>
+        <p class="section-overline">Bản Đồ Thế Giới Mở Tương Tác · 6 Lục Địa &amp; 22 Địa Danh</p>
+        <h2>Khám Phá Lục Đại Lục Vatstell</h2>
+        <p class="lead">Bấm vào từng lục địa bên dưới để xem chi tiết thành phố, Mê Cung, ngôn ngữ bản địa, tuyến vượt biển và chọn ngay làm điểm xuất phát.</p>
+        <div id="atlas-grid" class="grid-3"></div>
+        <div id="atlas-detail" class="atlas-detail"></div>
+      </div>
+
+      <div class="grimoire-card">
+        <p class="section-overline">Hệ Thống Sức Mạnh &amp; Trụ Cột Phiêu Lưu</p>
+        <h2>Kiếm Thuật, Ma Pháp, Tổ Đội &amp; Mê Cung</h2>
         <div class="grid-3">
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Trung Tâm Lục Địa</strong><span class="rank-pill">Hạng F–C</span></div>
-            <div class="atlas-meta">Nhân Ngữ · Asura-Vatstell &amp; Ranoa</div>
-            <p>Vương đô phồn hoa, Lãnh địa Fittoa hậu Đại Tai Họa, Học Viện Ma Pháp và Thánh Địa Kiếm Thần phương Bắc.</p>
+          <div class="pillar-card">
+            <h3>Ma Pháp 7 Bậc &amp; Ma Cụ</h3>
+            <p><strong>Sơ → Trung → Cao → Thánh → Vương → Đế → Thần cấp</strong> trải dài 4 hệ Công Kích (<em>Thủy · Hỏa · Thổ · Phong</em>) và 4 hệ Bổ Trợ (<em>Trị Liệu · Giải Độc · Kết Giới · Triệu Hồi</em>). Mở khóa <strong>Vô Vịnh</strong> (Tensei) hoặc chế tạo <strong>Ma Trận &amp; Ma Cụ</strong> (Isekai).</p>
           </div>
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Ma Giới Lục Địa</strong><span class="rank-pill">Hạng C–S</span></div>
-            <div class="atlas-meta">Ma Ngữ · Thành phố Rikarisu</div>
-            <p>Vùng đất đỏ khắc nghiệt đầy quái vật hung hãn, quê hương các Ma Tộc và mỏ vàng tiền thưởng của Hội.</p>
+          <div class="pillar-card">
+            <h3>Tam Đại Kiếm Phái &amp; Đấu Khí</h3>
+            <p>Bọc ma lực thành <strong>Đấu Khí (Touki)</strong> theo 3 trường phái: <strong>Kiếm Thần</strong> (tốc độ/Quang Chi Thái Đao), <strong>Thủy Thần</strong> (phòng thủ/phản đòn Lưu Đạo), và <strong>Bắc Thần</strong> (thực chiến linh hoạt, sinh tồn Mê Cung).</p>
           </div>
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Thánh Quốc Millis-Sol</strong><span class="rank-pill">Hạng E–B</span></div>
-            <div class="atlas-meta">Nhân Ngữ &amp; Thú Ngữ · Millishion</div>
-            <p>Thánh Đô Giáo Hội Thánh Quang ở phía Nam và Đại Rừng Mùa Mưa của các bộ tộc Thú Nhân ở phía Bắc.</p>
-          </div>
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Hoang Mạc Begaritt</strong><span class="rank-pill">Hạng B–S</span></div>
-            <div class="atlas-meta">Nhân Ngữ / Cổ Ngữ · Ốc Đảo Rapan</div>
-            <p>Thánh địa của hàng chục Mê Cung cổ đại chứa Ma Thạch quý hiếm, cổ khí và Boss Hộ Vệ cấp S.</p>
-          </div>
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Thiên Giới Lục Địa</strong><span class="rank-pill">Hạng B–A</span></div>
-            <div class="atlas-meta">Thiên Ngữ · Cao Nguyên Mây</div>
-            <p>Lục địa nằm trên vách đá dựng đứng cao nghìn thước, quê hương của Thiên Tộc có cánh.</p>
-          </div>
-          <div class="atlas-card">
-            <div class="atlas-top"><strong>Hải Tộc Quần Đảo</strong><span class="rank-pill">Hạng D–A</span></div>
-            <div class="atlas-meta">Hải Ngữ · Vành Đai Biển Lớn</div>
-            <p>Tuyến hàng hải nối liền các lục địa với thương hội sầm uất, lính đánh thuê và những cảng biển kỳ bí.</p>
+          <div class="pillar-card">
+            <h3>Tổ Đội (Bond 1–5) &amp; Mê Cung</h3>
+            <p>Chiêu mộ tối đa <strong>3 đồng đội</strong> có chính kiến riêng, trò chuyện bên Lửa Trại để mở <strong>Liên Kích</strong>, và quản lý đuốc, lương khô, bình dược khi chinh phục các Mê Cung hạng <strong>D → S</strong>.</p>
           </div>
         </div>
       </div>
@@ -908,11 +956,18 @@ h3 { font-size: 22px; margin-bottom: 8px; }
             <div class="field">
               <label for="f-loc">Điểm xuất phát</label>
               <select id="f-loc">
-                <option value="Trung Tâm Lục Địa > Làng Buena (Lãnh địa Fittoa)">Trung Tâm — Làng Buena (Fittoa)</option>
-                <option value="Trung Tâm Lục Địa > Thành phố Ma Pháp Ranoa-Vatstell">Trung Tâm — Thành phố Ranoa-Vatstell</option>
-                <option value="Ma Giới Lục Địa > Thành phố Rikarisu">Ma Giới — Thành phố Rikarisu</option>
-                <option value="Thánh Quốc Millis-Sol > Thánh Đô Millishion">Millis-Sol — Thánh Đô Millishion</option>
-                <option value="Hoang Mạc Begaritt > Thành phố Ốc Đảo Rapan">Begaritt — Ốc Đảo Rapan</option>
+                <option value="Trung Tâm Lục Địa > Làng Buena & Thị Trấn Roa (Fittoa)">Trung Tâm — Làng Buena &amp; Thị Trấn Roa (Hạng F–E)</option>
+                <option value="Trung Tâm Lục Địa > Vương Đô Asura-Vatstell">Trung Tâm — Vương Đô Asura-Vatstell (Hạng E–C)</option>
+                <option value="Trung Tâm Lục Địa > Thành Phố Ma Pháp Ranoa-Vatstell">Trung Tâm — Học Viện Ranoa-Vatstell (Hạng D–C)</option>
+                <option value="Trung Tâm Lục Địa > Thánh Địa Kiếm Thần (Bắc Bộ)">Trung Tâm — Thánh Địa Kiếm Thần (Hạng C–A)</option>
+                <option value="Ma Giới Lục Địa > Thành Phố Rikarisu">Ma Giới — Thành Phố Rikarisu (Hạng C–B)</option>
+                <option value="Ma Giới Lục Địa > Làng Migurd">Ma Giới — Làng Migurd (Hạng C)</option>
+                <option value="Ma Giới Lục Địa > Cảng Wind">Ma Giới — Cảng Wind (Hạng C–B)</option>
+                <option value="Thánh Quốc Millis-Sol > Thánh Đô Millishion">Millis-Sol — Thánh Đô Millishion (Hạng E–C)</option>
+                <option value="Thánh Quốc Millis-Sol > Làng Đại Thụ Doldia (Đại Rừng)">Millis-Sol — Làng Đại Thụ Doldia (Hạng D–B)</option>
+                <option value="Hoang Mạc Begaritt > Thành Phố Ốc Đảo Rapan">Begaritt — Thành Phố Ốc Đảo Rapan (Hạng C–B)</option>
+                <option value="Thiên Giới Lục Địa > Thành Phố Cánh Trắng">Thiên Giới — Thành Phố Cánh Trắng (Hạng B–A)</option>
+                <option value="Hải Tộc Quần Đảo > Đảo Cảng San Hô">Hải Tộc — Đảo Cảng San Hô (Hạng D–A)</option>
               </select>
             </div>
 
@@ -1057,8 +1112,8 @@ h3 { font-size: 22px; margin-bottom: 8px; }
   <script>
 window.VATSTELL_DATA = {
   "docs": {
-    "backstory": "# Bối Cảnh Thế Giới: Vatstell Fantasy World — Kỷ Nguyên Hậu Đại Tai Họa\n\n> *Tài liệu nền dành cho người chơi đọc trước khi khởi tạo nhân vật (không tiết lộ bí mật cốt truyện ẩn của Quản Trò).*\n\n---\n\n## 1. Lục Đại Lục Của Thế Giới Vatstell\n\nVatstell là một thế giới kiếm và ma pháp rộng lớn, được chia thành **6 lục địa** xoay quanh Vành Đai Biển Lớn. Ma lực hiện diện trong đất, nước, gió, lửa và chảy qua huyết mạch của hầu hết sinh linh:\n\n1. **Trung Tâm Lục Địa (Vương Quốc Asura-Vatstell & Phương Bắc):** Vùng đất trù phú nhất, nơi đặt Vương đô tráng lệ, **Thành phố Ma Pháp Ranoa-Vatstell** (nơi quy tụ Học Viện Ma Pháp lớn nhất thế giới) và **Thánh Địa Kiếm Thần** phủ tuyết ở phương Bắc. Ngôn ngữ chính: *Nhân Ngữ*.\n2. **Ma Giới Lục Địa (Xứ Quỷ Bất Tử):** Vùng đất đỏ cằn cỗi và khắc nghiệt nhất, đầy rẫy quái vật hạng C đến S. Thành phố *Rikarisu* là tụ điểm của các Ma Tộc (Migurd, Superd, Quỷ Bất Tử...) và mạo hiểm giả săn tiền thưởng. Ngôn ngữ chính: *Ma Ngữ*.\n3. **Thánh Quốc Millis-Sol & Đại Rừng Thú Tộc:** Phía Nam là Thánh Đô *Millishion* huy hoàng của Giáo Hội Thánh Quang (nổi tiếng với Trị Liệu cấp cao nhưng bài xích Ma Tộc). Phía Bắc là Đại Rừng Mùa Mưa — lãnh địa thiêng liêng của các bộ tộc Thú Nhân. Ngôn ngữ: *Nhân Ngữ* & *Thú Ngữ*.\n4. **Hoang Mạc Begaritt — Thánh Địa Mê Cung:** Biển cát rực lửa với thành phố ốc đảo *Rapan* làm cửa ngõ dẫn vào hàng chục **Mê Cung cổ đại (Cấp C–S)** ẩn chứa Ma Thạch quý hiếm, cổ khí và những con Boss Hộ Vệ đáng sợ.\n5. **Thiên Giới Lục Địa:** Cao nguyên mây phủ tọa lạc trên vách đá cao nghìn thước, quê hương của Thiên Tộc có cánh.\n6. **Hải Tộc Quần Đảo:** Tuyến hàng hải nối liền các lục địa do Hải Tộc kiểm soát; nơi các cảng biển sầm uất xen lẫn thương hội lớn và chợ ngầm.\n\n---\n\n## 2. Biến Cố: Đại Tai Họa Dịch Chuyển (3 Năm Trước)\n\nBa năm trước (năm Vatstell 419), một quầng sáng tím trắng kỳ dị bùng nổ trên bầu trời Lãnh địa Fittoa thuộc Trung Tâm Lục Địa. Trong chớp mắt, hàng chục vạn người dân, quý tộc và mạo hiểm giả biến mất không dấu vết — bị ném rải rác sang tận Ma Giới, Hoang Mạc Begaritt hay giữa đại dương.\n\nĐến năm **Vatstell 422**, hậu quả vẫn chưa nguôi: các trại tị nạn mọc lên dọc biên giới, vô số gia đình treo thưởng tìm người thân tại **Hội Mạo Hiểm Giả**, và kỳ lạ hơn cả — những **khe nứt không gian** cùng **linh hồn từ thế giới khác** đang xuất hiện ngày càng nhiều.\n\n---\n\n## 3. Hệ Thống Sức Mạnh: Ma Pháp 7 Bậc & Tam Đại Kiếm Phái\n\nMọi sức mạnh tại Vatstell đều phân làm **7 bậc kinh điển**:\n**Sơ cấp → Trung cấp → Cao cấp → Thánh cấp → Vương cấp → Đế cấp → Thần cấp.**\n\n### Ma Pháp (8 Hệ & Vô Vịnh Ma Pháp)\n- **4 Hệ Công Kích:** Thủy · Hỏa · Thổ · Phong.\n- **4 Hệ Bổ Trợ:** Trị Liệu · Giải Độc · Kết Giới · Triệu Hồi.\n- Pháp sư bình thường phải đọc thần chú mới kích hoạt được phép. Tuy nhiên, một số thiên tài luyện tập kiểm soát ma lực từ thuở ấu thơ có thể đạt tới **Vô Vịnh Ma Pháp (Chantless Casting)** — thi triển phép tức thì và biến hóa hình dạng đòn đánh tự do.\n\n### Tam Đại Kiếm Phái & Đấu Khí (Touki)\nKiếm sĩ bọc ma lực lên cơ thể tạo thành **Đấu Khí (Touki)** để gia tăng sức mạnh, phản xạ và độ bền vượt giới hạn phàm nhân:\n- **Kiếm Thần Phái (Sword God):** Tôn thờ tốc độ tuyệt đối và nhất kích tất sát (*Quang Chi Thái Đao* ở Thánh cấp).\n- **Thủy Thần Phái (Water God):** Đỉnh cao phòng thủ và phản đòn (*Lưu Đạo*), lấy tĩnh chế động.\n- **Bắc Thần Phái (North God):** Thực chiến linh hoạt, tận dụng địa hình, ám khí, chiến đấu ngay cả khi trọng thương.\n\n---\n\n## 4. Lục Đại Chủng Tộc\n\n- **Nhân Tộc** (`+1 Trí, +1 Ý Chí`): Học nhanh mọi hệ phái, tự do đi lại ở Trung Tâm & Millis.\n- **Ma Tộc** (`+2 Ma Lực, +1 Thể, -1 Thân Pháp`): Thọ lâu, ma lực bẩm sinh dồi dào, đôi khi sở hữu Ma Nhãn hoặc Thần Giao Cách Cảm; hay bị kỳ thị tại Thánh Quốc.\n- **Thú Tộc** (`+2 Thân Pháp, +1 Thể, -1 Ma Lực`): Giác quan nhạy bén, sở hữu *Tiếng Gầm Ma Pháp* gây choáng, áp đảo cận chiến.\n- **Tinh Linh / Elf** (`+2 Ma Lực, +1 Thân Pháp, -1 Thể`): Gắn bó với Phong/Thủy và Cung thuật, tuổi thọ hàng trăm năm.\n- **Người Lùn / Dwarf** (`+2 Thể, +1 Ý Chí, -1 Thân Pháp`): Bậc thầy rèn khí, Ma Cụ và chịu đòn bền bỉ trong Mê Cung.\n- **Long Tộc Bán Huyết** (`+2 Ý Chí, +1 Ma Lực, -1 Trí`): Hiếm có, thiên phú Đấu Khí bẩm sinh phi thường nhưng dễ bị thế lực lớn để mắt.\n\n---\n\n## 5. Hội Mạo Hiểm Giả, Tổ Đội & Mê Cung\n\nTrên khắp Lục Đại Lục, **Hội Mạo Hiểm Giả** (xếp hạng **F → E → D → C → B → A → S**) là nơi duy nhất công nhận thực lực bất kể xuất thân. Không ai chinh phục được Mê Cung cấp cao một mình — bạn sẽ cần chiêu mộ **Tổ Đội (tối đa 3 đồng đội)**, cùng nhau quản lý đuốc, lương thực, dược phẩm, trò chuyện bên ánh lửa trại để nâng cao **Độ Thân Thiết (Bond 1–5)** và mở khóa những đòn **Liên Kích Tổ Đội** xoay chuyển cục diện.\n\nBạn sẽ bước vào Vatstell theo con đường nào — một linh hồn **Tensei (Chuyển Sinh)** lớn lên từ tấm bé với bể Ma Lực khổng lồ, hay một kẻ **Isekai (Dịch Chuyển)** nguyên thân mang theo hành trang hiện đại vật lộn vượt qua rào cản ngôn ngữ và ma khí? Mọi trang sổ tay Mạo Hiểm Giả đang chờ bạn viết tiếp.\n",
-    "guide": "# Hướng Dẫn Người Chơi — Vatstell Fantasy World\n\nChào mừng bạn đến với **Vatstell Fantasy World**, tựa game nhập vai thế giới mở (Text-RPG) chạy trên **Google AI Studio**, kết hợp chiều sâu hệ thống Ma Pháp/Kiếm Phái của *Mushoku Tensei* cùng tinh thần **Tổ Đội & Thám Hiểm Mê Cung** của *Quest of Memories*.\n\n---\n\n## 1. Chọn Nhánh Khởi Đầu: Isekai vs Tensei\n\nTrước khi tạo nhân vật, bạn chọn **1 trong 2 nhánh cơ chế** (mỗi nhánh thay đổi hoàn toàn trải nghiệm gameplay):\n\n| Tiêu chí | **Tensei (転生 — Chuyển Sinh)** | **Isekai (異世界 — Dịch Chuyển)** |\n| :--- | :--- | :--- |\n| **Cách đến Vatstell** | Chết ở kiếp trước, đầu thai làm trẻ nhỏ (giữ ký ức tiền kiếp) | Bị kéo sang nguyên thân & độ tuổi thật qua Khe Nứt / Ma Trận Triệu Hồi |\n| **Độ tuổi & Tiến trình** | Bắt đầu từ **Ấu Thơ (5 tuổi)** hoặc giai đoạn tùy chọn; dùng `/tua` để trưởng thành qua từng cột mốc | Bắt đầu ở tuổi trưởng thành / thiếu niên thật |\n| **Ma Lực & Ma Pháp** | Luyện cạn MP trước tuổi 10 tăng vĩnh viễn Max MP (`mana_growth`); có thể mở khóa **Vô Vịnh Ma Pháp (Chantless)** | Ban đầu dính **Dị Ứng Ma Lực (`Cao`)** — không niệm phép thường được; phát triển qua **Ma Cụ, Ma Trận Triệu Hồi, Giả Kim** hoặc rèn **Đấu Khí** |\n| **Ngôn ngữ bản địa** | Thông thạo **100%** tiếng mẹ đẻ ngay từ đầu | Bắt đầu **0%** — phải ra dấu, tự học từng ngày hoặc dùng Ma Cụ Phiên Dịch |\n| **Hành trang đặc biệt** | Có gia đình, xuất thân & quan hệ bản địa | Mang theo **1–3 vật phẩm hiện đại** + `+3` thưởng kiểm tra tri thức khoa học/cơ khí |\n\n---\n\n## 2. Cách Bắt Đầu Chơi (3 Bước Đơn Giản)\n\n1. Đọc qua **Thế Giới Quan Vatstell** để chọn Lục Địa xuất phát, Chủng Tộc và nhánh **Tensei** hay **Isekai** hợp gu của bạn.\n2. Tạo **Hồ Sơ Nhân Vật** bằng 1 trong 2 cách:\n   - **Cách nhanh (Khuyên dùng):** Vào mục **Tạo Nhân Vật** ngay trên Website Vatstell để chọn Isekai/Tensei, tung xúc xắc `1d6 + 6` rồi bấm **Copy Hồ Sơ** gửi làm tin nhắn đầu tiên.\n   - **Cách thủ công:** Điền mẫu bên dưới rồi gửi trực tiếp vào khung chat:\n\n```text\n[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]\n- Nhánh khởi đầu: (Tensei / Isekai)\n- Độ khó thế giới: (Chuẩn [Khuyên dùng] / Dễ / Ác Mộng)\n- Tên nhân vật:\n- Chủng tộc: (Nhân Tộc / Ma Tộc / Thú Tộc / Tinh Linh / Người Lùn / Long Tộc Bán Huyết)\n- Giới tính & Tuổi bắt đầu: (vd: Nam / 5 tuổi [Tensei] hoặc 20 tuổi [Isekai])\n- Khuynh hướng sức mạnh: (Ma Pháp hệ nào / Tam Đại Kiếm Phái / Ma Cụ & Triệu Hồi)\n- Điểm xuất phát: (Trung Tâm Lục Địa / Ma Giới / Thánh Quốc Millis / Hoang Mạc Begaritt...)\n- Ngoại hình & Tính cách:\n- Tiểu sử & Vật phẩm hiện đại (nếu chọn Isekai):\n- Bí mật / Ký ức tiền kiếp (NPC sẽ không tự biết):\n```\n\n3. Sau khi Quản Trò xác nhận hồ sơ, nhắn **`Bắt đầu`** để bước vào thế giới Vatstell!\n\n---\n\n## 3. Các Trụ Cột Gameplay (*Quest of Memories*)\n\n- **Minh bạch xúc xắc `1d20`:** Mọi đòn đánh, né bẫy, học phép hay thuyết phục đều tung `1d20 + floor(chỉ_số/2) + thưởng_bậc` công khai.\n- **Tổ Đội & Độ Thân Thiết (`Bond 1 → 5`):** Bạn có thể chiêu mộ tối đa **3 đồng đội**. Đồng đội có suy nghĩ và lập trường riêng (không mù quáng nghe lời). Cắm trại, chia chiến lợi phẩm công bằng và vượt sinh tử cùng nhau sẽ nâng `Bond`, mở khóa **Cảnh Lửa Trại** và **Liên Kích Tổ Đội**.\n- **Thám Hiểm Mê Cung (Labyrinth):** Trước khi xuống Mê Cung (Cấp D–S), hãy mua đủ **Đuốc Dầu**, **Lương Khô** và **Bình Dược**. Hết đuốc trong hầm tối sẽ bị phạt `+3 DC` cho mọi hành động!\n- **Tường Lửa Nhận Thức:** Suy nghĩ riêng, ký ức kiếp trước và bí mật trong `<secrets>` chỉ có Quản Trò biết — NPC tuyệt đối không tự biết nếu bạn không để lộ.\n\n---\n\n## 4. Bảng Lệnh Tiện Ích & Thẻ HTML Sổ Tay Mạo Hiểm Giả\n\nCác lượt chơi bình thường in văn bản + `<game_state>` để tiết kiệm token. Khi có cột mốc lớn *(Thăng cấp, Lên Hạng Hội, Lên bậc Bond, Học chiêu mới, Qua tầng Mê Cung)*, AI tự động xuất **Thẻ Thông Báo Hệ Thống** bằng HTML giấy da & vàng đồng. Ngoài ra bạn có thể gõ các lệnh sau (riêng lẻ hoặc kèm cuối hành động):\n\n| Lệnh | Công dụng |\n| :--- | :--- |\n| **`/status`** | Mở **Thẻ Mạo Hiểm Giả HTML** (Chỉ số, Ma Pháp/Kiếm Phái, Trạng thái Isekai/Tensei, Túi đồ) |\n| **`/map`** | Mở **Bản Đồ 6 Lục Địa Vatstell HTML** (Ngôn ngữ, độ nguy hiểm, vị trí hiện tại) |\n| **`/party`** | Mở **Sổ Tổ Đội & Độ Thân Thiết HTML** (HP/MP, Bond 1–5, Liên Kích, ghi chép ký ức) |\n| **`/quest`** | Mở **Bảng Ủy Thác & Mê Cung HTML** (Nhiệm vụ đang nhận, tầng Mê Cung, tiếp tế đuốc/lương thực) |\n| **`/shop`** | Mở **Quầy Giao Dịch / Thương Hội HTML** (Vũ khí, Ma cụ, Tiếp tế, túi tiền Vàng/Bạc/Đồng) |\n| **`/mode dễ \\| chuẩn \\| ác mộng`** | Thay đổi độ khó thế giới bất cứ lúc nào |\n| **`/dark nhẹ \\| vừa \\| nặng`** | Điều chỉnh độ khắc nghiệt/hắc ám trung cổ (mặc định `vừa`) |\n| **`/nsfw on \\| off \\| nhẹ \\| trung \\| nặng \\| R21`** | Bật/tắt chế độ trưởng thành (**mặc định TẮT**; gõ `/nsfw off` để dừng tức thì; tự khóa với nhân vật dưới 18 tuổi) |\n| **`/tua [thời gian / mốc tuổi]`** | Tua nhanh chặng đường, thời gian luyện tập hoặc cột mốc trưởng thành nhánh *Tensei* |\n| **`/recap`** | Dừng đẩy cảnh, tóm tắt gọn tình hình, tổ đội và đầu mối |\n| **`/gm [câu hỏi]`** | Hỏi OOC về luật hoặc bối cảnh mà không làm trôi lượt |\n\n---\n\n## 5. Chuyển Sang Phòng Chat Mới Không Mất Dữ Liệu\n\nKhi cuộc chơi kéo dài (50–100+ lượt), hãy mở file **`CHUYEN-SINH-PROMPT.md`** (hoặc tab *Lệnh Chuyển Sinh* trên Website) để xuất **Hồ Sơ Di Trú 10 Mục** từ phòng cũ rồi dán sang phòng mới — bảo toàn trọn vẹn chỉ số, Tổ Đội, Mê Cung, trình độ ngôn ngữ và Tường Lửa Nhận Thức của từng NPC.\n",
+    "backstory": "# Bách Khoa Thế Giới Mở: Vatstell Fantasy World — Kỷ Nguyên 422\n\n> *Tài liệu nền đầy đủ dành cho người chơi đọc trước khi khởi hành (hoàn toàn không tiết lộ bí mật cốt truyện ẩn của Quản Trò).*\n\n---\n\n## 1. Tổng Quan & Lịch Sử Thế Giới Vatstell\n\n**Vatstell** là một thế giới kiếm và ma pháp rộng lớn được hình thành từ tàn tích của những cuộc đại chiến cổ đại giữa Nhân Tộc, Ma Tộc và Long Tộc hàng nghìn năm trước. Kết cục của chiến tranh đã xé đại lục nguyên thủy thành **6 Lục Địa** bao quanh **Vành Đai Biển Lớn**, ngăn cách bởi biển sâu, vách đá trời và những vùng hoang mạc đầy quái vật.\n\nMa lực chảy khắp khí quyển, dòng sông và mạch đất của Vatstell. Mọi sinh vật sống đều ít nhiều mang ma lực trong cơ thể — kẻ biết dẫn dắt ma lực ra ngoài trở thành **Pháp Sư**, còn kẻ nén ma lực phủ kín cơ bắp và lưỡi kiếm tạo thành **Đấu Khí (Touki)** trở thành **Kiếm Sĩ**.\n\n---\n\n## 2. Biến Cố Đương Đại: Đại Tai Họa Dịch Chuyển (Năm 419 → 422)\n\nBa năm trước (năm Vatstell 419), bầu trời phía trên **Lãnh địa Fittoa** (Trung Tâm Lục Địa) đột nhiên xoáy thành một quầng sáng tím trắng khổng lồ kéo dài suốt nhiều tuần. Một đêm nọ, quầng sáng nổ tung không một tiếng động — biến toàn bộ đồng bằng Fittoa thành bãi cỏ hoang trống trải và **cuốn hàng chục vạn con người** *(nông dân, thương nhân, quý tộc, mạo hiểm giả)* dịch chuyển ngẫu nhiên sang khắp 6 lục địa.\n\nBước sang **Năm Vatstell 422**, thế giới đang ở thời kỳ biến động mạnh nhất suốt hàng thế kỷ:\n- **Trại tị nạn & Đường dây tìm người:** Các thành phố biên giới và cảng biển chật kín người lưu lạc tìm đường về quê hương; bảng ủy thác của Hội Mạo Hiểm Giả ngập tràn lệnh tìm người mất tích với tiền thưởng cực cao.\n- **Khe nứt & Dị giới:** Những vết nứt không gian nhỏ thỉnh thoảng vẫn lóe lên nơi có ma khí đậm đặc, kéo theo cả những **linh hồn chuyển sinh (Tensei)** lẫn **người dịch chuyển nguyên thân (Isekai)** từ thế giới khác rơi xuống Vatstell.\n- **Sóng ngầm chính trị:** Vương Quốc Asura-Vatstell tranh đoạt quyền lực trong triều đình, Giáo Hội Millis-Sol gia tăng bài xích Ma Tộc, còn các Mê Cung cổ đại ở Begaritt bắt đầu sinh ra những biến thể quái vật chưa từng thấy.\n\n---\n\n## 3. Bản Đồ Thế Giới Mở: 6 Lục Địa & 22 Địa Danh Trọng Điểm\n\nBạn có thể tự do du hành qua lại giữa các thành phố bằng xe ngựa, đi bộ hộ tống thương đoàn hoặc mua vé tàu vượt biển tại các hải cảng lớn.\n\n### I. Trung Tâm Lục Địa (Ngôn ngữ: Nhân Ngữ · Nguy hiểm: Hạng F → B)\nLục địa rộng lớn và trù phú nhất, chia làm ba miền rõ rệt:\n- **Làng Buena & Thị Trấn Roa (Lãnh địa Fittoa — Hạng F–E):** Vùng quê yên bình trước Đại Tai Họa, nay là khu tái thiết đầy lều trại tị nạn, quán trọ mạo hiểm giả và các khu rừng đầy Sói Rừng Ma Lực — điểm khởi đầu lý tưởng cho người mới.\n- **Vương Đô Asura-Vatstell (Hạng E–C):** Kinh thành tráng lệ bậc nhất thế giới của Nhân Tộc; nơi quý tộc đấu đá ngầm, dạ tiệc xa hoa nhưng cũng ẩn giấu những vụ ám sát và chợ ngầm.\n- **Thành Phố Ma Pháp Ranoa-Vatstell (Phương Bắc — Hạng D–C):** Tọa lạc **Học Viện Ma Pháp Ranoa-Vatstell** danh giá — nơi duy nhất cởi mở với mọi chủng tộc (kể cả Ma Tộc và kẻ dị giới) để nghiên cứu Ma Pháp 7 bậc, Ma Trận Triệu Hồi và Ma Cụ.\n- **Thánh Địa Kiếm Thần (Bắc Bộ Tuyết Phủ — Hạng C–A):** Vùng núi tuyết khắc nghiệt quanh năm, nơi đặt tổng đàn **Kiếm Thần Phái** với hàng nghìn kiếm sĩ khổ luyện *Quang Chi Thái Đao*.\n- **Cảng Biển Đông (Hạng E–D):** Cửa ngõ hàng hải nối Trung Tâm Lục Địa sang Thánh Quốc Millis-Sol và Hải Tộc Quần Đảo.\n\n### II. Ma Giới Lục Địa — Xứ Quỷ Bất Tử (Ngôn ngữ: Ma Ngữ · Nguy hiểm: Hạng C → S)\nVùng đất đá đỏ cằn cỗi, cây cối hóa thạch, quái vật đông đặc và hung hãn gấp nhiều lần Trung Tâm — nhưng thù lao Hội Mạo Hiểm Giả cao vượt trội:\n- **Thành Phố Rikarisu (Hạng C–B):** Thành phố pháo đài xây quanh hố thiên thạch cổ, tụ điểm lớn nhất của Ma Tộc (Migurd, Quỷ Bất Tử, Chiến Binh Dị Tộc) và mạo hiểm giả săn tiền thưởng.\n- **Làng Migurd (Hạng C):** Ngôi làng ẩn sâu trong hẻm núi đá đỏ của tộc Migurd tóc xanh — bậc thầy Ma Pháp Thủy và giao tiếp bằng Thần Giao Cách Cảm.\n- **Cảng Wind (Hạng C–B):** Cảng biển duy nhất phía Nam Ma Giới có tàu vượt biển sang Thánh Quốc Millis-Sol (vé tàu rất đắt và thường bị kiểm soát chặt).\n- **Lâu Đài Lãnh Chúa Bất Tử (Hạng A–S):** Lãnh địa của những Ma Vương bất tử cổ đại — không nên xâm phạm nếu chưa có thực lực Thánh cấp trở lên.\n\n### III. Thánh Quốc Millis-Sol & Đại Rừng Thú Tộc (Ngôn ngữ: Nhân Ngữ & Thú Ngữ · Nguy hiểm: Hạng E → B)\nLục địa chia đôi bởi dãy núi lớn giữa vùng đất văn minh phía Nam và rừng rậm nguyên sinh phía Bắc:\n- **Thánh Đô Millishion (Hạng E–C):** Thành phố trắng huy hoàng đặt tổng bộ **Giáo Hội Thánh Quang** — đỉnh cao của Ma Pháp Trị Liệu & Giải Độc, nhưng khu vực này có định kiến rất nặng với Ma Tộc.\n- **Cảng West & Cảng East (Hạng E–D):** Hai hải cảng giao thương sầm uất nối sang Trung Tâm, Ma Giới và Begaritt; đồng thời nổi tiếng với các con hẻm buôn lậu và chợ nô lệ ngầm.\n- **Làng Đại Thụ Doldia (Đại Rừng Mùa Mưa — Hạng D–B):** Ngôi làng xây trên tán cây khổng lồ của Thú Tộc (Khuyển Tộc & Miêu Tộc); vào mùa mưa kéo dài ba tháng, toàn bộ rừng ngập sâu và quái vật nước trỗi dậy.\n\n### IV. Hoang Mạc Begaritt — Thánh Địa Mê Cung (Ngôn ngữ: Nhân Ngữ / Cổ Ngữ · Nguy hiểm: Hạng B → S)\nBiển cát rực lửa nơi ánh nắng thiêu đốt ban ngày và lạnh buốt ban đêm — thánh địa của những mạo hiểm giả săn kho báu:\n- **Thành Phố Ốc Đảo Rapan (Hạng C–B):** Thành phố thương mại xoay quanh hồ nước ngầm khổng lồ, trung tâm mua bán Ma Thạch, bản đồ Mê Cung và tuyển mộ Tổ Đội cấp cao.\n- **Hầm Mộ Cát Đỏ (Mê Cung Hạng C — 5 Tầng):** Mê cung lý tưởng để Tổ Đội hạng D–C rèn luyện kỹ năng phá bẫy và săn Chiến Binh Bộ Xương.\n- **Mê Cung Dịch Chuyển (Mê Cung Hạng S — 6 Tầng):** Mê cung cổ đại chứa các vòng tròn dịch chuyển hỗn loạn và Boss **Thủy Long Vương / Hydra** canh giữ tầng đáy.\n- **Mê Cung Thánh Tích (Mê Cung Hạng S+):** Di tích cổ xưa nhất Hoang Mạc, tương truyền cất giữ bí mật về nguồn gốc các vòng tròn dịch chuyển không gian.\n\n### V. Thiên Giới Lục Địa (Ngôn ngữ: Thiên Ngữ · Nguy hiểm: Hạng B → A)\n- **Cao Nguyên Mây & Thành Phố Cánh Trắng:** Nằm trên vách đá cao hàng nghìn thước, chỉ tiếp cận được qua đường hầm leo núi hiểm trở hoặc tàu bay/Ma Cụ cổ. Quê hương của Thiên Tộc kiêu hãnh.\n\n### VI. Hải Tộc Quần Đảo & Vành Đai Biển Lớn (Ngôn ngữ: Hải Ngữ / Nhân Ngữ · Nguy hiểm: Hạng D → A)\n- **Đảo Cảng San Hô & Thành Phố Chợ Nổi:** Nơi Hải Tộc nắm quyền kiểm soát đường biển. Thương nhân muốn vượt đại dương giữa các lục địa đều phải trả lệ phí bảo hộ tránh Thủy Quái hạng A–S.\n\n---\n\n## 4. Hệ Thống Ma Pháp 7 Bậc & Ma Cụ\n\nMa Pháp tại Vatstell chia thành **4 Hệ Công Kích** (*Thủy · Hỏa · Thổ · Phong*) và **4 Hệ Bổ Trợ** (*Trị Liệu · Giải Độc · Kết Giới · Triệu Hồi*), trải dài qua **7 Bậc**:\n\n| Bậc Ma Pháp | Hệ số thưởng | Ví dụ Phép Tiêu Biểu | Độ Hiếm Trong Thế Giới |\n| :--- | :---: | :--- | :--- |\n| **Sơ cấp** | `+0` | *Thủy Cầu, Hỏa Tiễn, Bức Tường Đất, Cơn Gió Nhẹ, Trị Liệu Sơ* | Phổ biến ở người biết học phép |\n| **Trung cấp** | `+2` | *Thủy Đạn, Hỏa Cầu, Thương Đá, Lưỡi Gió, Giải Độc Trung* | Pháp sư chính thức / Mạo hiểm giả C–B |\n| **Cao cấp** | `+4` | *Thác Nước Băng, Bão Lửa, Pháo Đài Đá, Kết Giới Ngăn Âm* | Tốt nghiệp Học Viện Ranoa / Hạng A |\n| **Thánh cấp** | `+6` | *Tích Vũ Vân (Gọi Bão Sấm), Trị Liệu Tái Tạo Chi Thể* | Danh hiệu \"Thánh Pháp Sư\", cực hiếm |\n| **Vương cấp** | `+9` | *Lôi Điện Vực, Băng Phong Cả Thung Lũng* | Đủ sức đổi cục diện cả trận chiến |\n| **Đế cấp** | `+12` | *Thiên Thạch Giáng Lâm, Đại Hủy Diệt Nguyên Tố* | Huyền thoại sống trên toàn lục địa |\n| **Thần cấp** | `+15` | *Thay đổi địa hình cả lục địa* | Chỉ tồn tại trong truyền thuyết cổ đại |\n\n### Hai Bí Kỹ Đặc Biệt Của Ma Pháp\n- **Vô Vịnh Ma Pháp (Chantless Casting):** Bỏ qua toàn bộ câu thần chú, thi triển phép tức thì và tự do nén hình dáng/tốc độ (chỉ những người luyện kiểm soát ma lực từ tuổi ấu thơ — đặc sản của nhánh **Tensei** — mới dễ lĩnh ngộ).\n- **Ma Trận Triệu Hồi & Ma Cụ (Magic Circles & Implements):** Khắc trận đồ lên giấy, kim loại hoặc pha lê để kích hoạt phép bằng Ma Thạch mà **không cần người dùng có nội ma lực** — đây chính là con đường đột phá của nhánh **Isekai** khi kết hợp tư duy khoa học hiện đại.\n\n---\n\n## 5. Tam Đại Kiếm Phái & Đấu Khí (Touki)\n\nKiếm sĩ không phóng phép tầm xa mà nén ma lực phủ lên cơ thể thành **Đấu Khí (Touki)** giúp xương cứng như thép, bước chân nhanh hơn mắt thường và lưỡi kiếm chém đứt cả giáp nặng. Có **3 Kiếm Phái chính thống** (cũng phân 7 bậc từ Sơ cấp đến Thần cấp):\n\n1. **Kiếm Thần Phái (Sword God Style — Công kích tuyệt đối):**\n   - *Triết lý:* Tốc độ là tất cả — chém trước khi địch kịp thở.\n   - *Tuyệt kỹ biểu tượng:* **Quang Chi Thái Đao (Longsword of Light)** ở Thánh cấp — vung kiếm vượt tốc độ âm thanh, hóa thành vệt sáng trắng chém đôi mục tiêu.\n   - *Yếu điểm:* Hao sức nhanh, dễ hở sườn nếu bị hóa giải đòn đầu.\n2. **Thủy Thần Phái (Water God Style — Phòng thủ & Phản đòn):**\n   - *Triết lý:* Không chủ động ra đòn trước; dùng **Lưu Đạo (Flow)** trượt mọi đòn tấn công rồi phản kích chí mạng vào sơ hở.\n   - *Ưu điểm:* Khắc tinh của Kiếm Thần Phái và rất được ưa chuộng làm cận vệ Hoàng gia Asura-Vatstell.\n3. **Bắc Thần Phái (North God Style — Thực chiến & Sinh tồn):**\n   - *Triết lý:* Mọi cách giúp sống sót và chiến thắng đều là kiếm thuật — dùng địa hình, cát bụi, ám khí, đòn giả, thậm chí chiến đấu với một tay bị thương.\n   - *Ưu điểm:* Cực kỳ thích hợp cho **Mạo Hiểm Giả thám hiểm Mê Cung** và nhánh **Isekai** thực dụng.\n\n---\n\n## 6. Lục Đại Chủng Tộc & Định Kiến Xã Hội\n\n| Chủng Tộc | Thưởng Chỉ Số | Tuổi Thọ | Đặc Tính & Địa Vị Xã Hội |\n| :--- | :--- | :---: | :--- |\n| **Nhân Tộc** | `+1 Trí, +1 Ý Chí` | 70–90 năm | Đông đảo nhất, thích nghi mọi hệ phái, đi lại tự do ở Trung Tâm & Millis. |\n| **Ma Tộc** | `+2 Ma, +1 Thể, -1 Thân` | 150–400+ năm | Bể Ma Lực lớn, một số tộc có Ma Nhãn/Thần Giao Cách Cảm; **hay bị kỳ thị ở Thánh Quốc Millis-Sol**. |\n| **Thú Tộc** | `+2 Thân, +1 Thể, -1 Ma` | 90–120 năm | Giác quan cực nhạy, có **Tiếng Gầm Ma Pháp** làm choáng diện rộng; tôn trọng danh dự chiến binh. |\n| **Tinh Linh (Elf)** | `+2 Ma, +1 Thân, -1 Thể` | 300–500 năm | Tinh thông Ma Pháp Phong/Thủy và cung thuật; sống kín đáo gần rừng cổ. |\n| **Người Lùn (Dwarf)** | `+2 Thể, +1 Ý Chí, -1 Thân` | 200–250 năm | Bậc thầy rèn vũ khí, chế tạo Ma Cụ và chịu đòn bền bỉ trong Mê Cung. |\n| **Long Tộc Bán Huyết** | `+2 Ý Chí, +1 Ma, -1 Trí` | 250–400 năm | Cực hiếm, thiên phú Đấu Khí bẩm sinh áp đảo nhưng dễ bị các thế lực lớn săn tìm. |\n\n---\n\n## 7. Sáu Thế Lực Lớn & Mạng Lưới Quyền Lực\n\n1. **Hội Mạo Hiểm Giả Vatstell:** Tổ chức trung lập có chi nhánh tại hầu hết thành phố lớn. Quản lý xếp hạng **`F → E → D → C → B → A → S`**, bảng ủy thác, định giá Ma Thạch và cấp phép vào Mê Cung.\n2. **Vương Quốc Asura-Vatstell:** Đế quốc hùng mạnh nhất Trung Tâm Lục Địa; giàu có nhưng triều đình đầy rẫy phe phái quý tộc mưu mô.\n3. **Học Viện Ma Pháp Ranoa-Vatstell:** Trung tâm tri thức và nghiên cứu Ma Trận lớn nhất thế giới — nơi trú ẩn an toàn cho pháp sư dị tộc và học giả dị giới.\n4. **Giáo Hội Thánh Quang Millis-Sol:** Nắm độc quyền Trị Liệu cấp cao; chia rẽ ngầm giữa phái ôn hòa và phái cuồng tín bài trừ Ma Tộc.\n5. **Tam Đại Kiếm Đạo Quán:** Cấp chứng nhận danh hiệu Kiếm Thánh / Kiếm Vương / Kiếm Đế, ảnh hưởng lớn đến quân đội các nước.\n6. **Liên Minh Thương Hội & Thế Lực Ngầm:** Kiểm soát tuyến hàng hải, chợ đen, đường dây buôn nô lệ vùng biên và những kẻ săn lùng bí mật Đại Tai Họa.\n\n---\n\n## 8. Đời Sống Mạo Hiểm Giả, Tiền Tệ & Tổ Đội\n\n- **Đơn vị tiền tệ:** `100 Đồng (Đ) = 10 Bạc (B) = 1 Vàng (V) = 1/10 Bạch Kim (BK)`.\n  - *Mức sống tham khảo:* 1 bữa ăn quán trọ bình dân (`5–10 Đồng`) · 1 đêm phòng trọ (`15–30 Đồng`) · 1 Đuốc Dầu Mê Cung (`10 Đồng`) · 1 Bình Dược Sơ Cấp (`1 Bạc`) · 1 thanh kiếm thép tốt (`2–5 Vàng`) · Vé tàu vượt biển giữa hai lục địa (`5–15 Vàng`).\n- **Tổ Đội (Party) & Độ Thân Thiết (`Bond 1 → 5`):** Các Mê Cung hạng C trở lên gần như bất khả thi nếu đi một mình. Bạn có thể lập Tổ Đội tối đa **3 đồng đội** (Tiền tuyến · Pháp sư · Trị liệu · Trinh sát). Quây quần bên Lửa Trại, chia chiến lợi phẩm công bằng và vào sinh ra tử cùng nhau sẽ nâng `Bond`, mở khóa **Ký Ức Riêng** và **Liên Kích Tổ Đội**.\n\nThế giới Vatstell không chờ đợi ai và không xoay quanh một cá nhân nào. Dù bạn chọn **Tensei** để lớn lên từ tấm bé hay **Isekai** vật lộn giữa rào cản ngôn ngữ và ma khí — mỗi thành phố, mỗi đồng đội và mỗi tầng Mê Cung đều mang một câu chuyện riêng đang chờ bạn tự tay viết tiếp.\n",
+    "guide": "# Hướng Dẫn Người Chơi — Vatstell Fantasy World\n\nChào mừng bạn đến với **Vatstell Fantasy World**, tựa game nhập vai thế giới mở (Text-RPG) chạy trên **Google AI Studio**, kết hợp chiều sâu hệ thống Ma Pháp/Kiếm Phái của *Mushoku Tensei* cùng tinh thần **Tổ Đội & Thám Hiểm Mê Cung** của *Quest of Memories*.\n\n---\n\n## 1. Chọn Nhánh Khởi Đầu: Isekai vs Tensei\n\nTrước khi tạo nhân vật, bạn chọn **1 trong 2 nhánh cơ chế** (mỗi nhánh thay đổi hoàn toàn trải nghiệm gameplay):\n\n| Tiêu chí | **Tensei (転生 — Chuyển Sinh)** | **Isekai (異世界 — Dịch Chuyển)** |\n| :--- | :--- | :--- |\n| **Cách đến Vatstell** | Chết ở kiếp trước, đầu thai làm trẻ nhỏ (giữ ký ức tiền kiếp) | Bị kéo sang nguyên thân & độ tuổi thật qua Khe Nứt / Ma Trận Triệu Hồi |\n| **Độ tuổi & Tiến trình** | Bắt đầu từ **Ấu Thơ (5 tuổi)** hoặc giai đoạn tùy chọn; dùng `/tua` để trưởng thành qua từng cột mốc | Bắt đầu ở tuổi trưởng thành / thiếu niên thật |\n| **Ma Lực & Ma Pháp** | Luyện cạn MP trước tuổi 10 tăng vĩnh viễn Max MP (`mana_growth`); có thể mở khóa **Vô Vịnh Ma Pháp (Chantless)** | Ban đầu dính **Dị Ứng Ma Lực (`Cao`)** — không niệm phép thường được; phát triển qua **Ma Cụ, Ma Trận Triệu Hồi, Giả Kim** hoặc rèn **Đấu Khí** |\n| **Ngôn ngữ bản địa** | Thông thạo **100%** tiếng mẹ đẻ ngay từ đầu | Bắt đầu **0%** — phải ra dấu, tự học từng ngày hoặc dùng Ma Cụ Phiên Dịch |\n| **Hành trang đặc biệt** | Có gia đình, xuất thân & quan hệ bản địa | Mang theo **1–3 vật phẩm hiện đại** + `+3` thưởng kiểm tra tri thức khoa học/cơ khí |\n\n---\n\n## 2. Cách Bắt Đầu Chơi (3 Bước Đơn Giản)\n\n1. Đọc qua **Thế Giới Quan Vatstell** để chọn Lục Địa xuất phát, Chủng Tộc và nhánh **Tensei** hay **Isekai** hợp gu của bạn.\n2. Tạo **Hồ Sơ Nhân Vật** bằng 1 trong 2 cách:\n   - **Cách nhanh (Khuyên dùng):** Vào mục **Tạo Nhân Vật** ngay trên Website Vatstell để chọn Isekai/Tensei, tung xúc xắc `1d6 + 6` rồi bấm **Copy Hồ Sơ** gửi làm tin nhắn đầu tiên.\n   - **Cách thủ công:** Điền mẫu bên dưới rồi gửi trực tiếp vào khung chat:\n\n```text\n[HỒ SƠ NHÂN VẬT — BẮT ĐẦU GAME]\n- Nhánh khởi đầu: (Tensei / Isekai)\n- Độ khó thế giới: (Chuẩn [Khuyên dùng] / Dễ / Ác Mộng)\n- Tên nhân vật:\n- Chủng tộc: (Nhân Tộc / Ma Tộc / Thú Tộc / Tinh Linh / Người Lùn / Long Tộc Bán Huyết)\n- Giới tính & Tuổi bắt đầu: (vd: Nam / 5 tuổi [Tensei] hoặc 20 tuổi [Isekai])\n- Khuynh hướng sức mạnh: (Ma Pháp hệ nào / Tam Đại Kiếm Phái / Ma Cụ & Triệu Hồi)\n- Điểm xuất phát: (Trung Tâm Lục Địa / Ma Giới / Thánh Quốc Millis / Hoang Mạc Begaritt...)\n- Ngoại hình & Tính cách:\n- Tiểu sử & Vật phẩm hiện đại (nếu chọn Isekai):\n- Bí mật / Ký ức tiền kiếp (NPC sẽ không tự biết):\n```\n\n3. Sau khi Quản Trò xác nhận hồ sơ, nhắn **`Bắt đầu`** để bước vào thế giới Vatstell!\n\n---\n\n## 3. Các Trụ Cột Gameplay (*Quest of Memories*)\n\n- **Tự do tuyệt đối (Không chọn A/B cứng nhắc):** Cuối mỗi lượt, cảnh sẽ dừng mở tự nhiên để bạn tự gõ hành động, lời nói, suy nghĩ hoặc chiến thuật bằng tiếng Việt bình thường.\n- **Minh bạch xúc xắc `1d20`:** Mọi đòn đánh, né bẫy, học phép hay thuyết phục đều tung `1d20 + floor(chỉ_số/2) + thưởng_bậc` so với mốc độ khó (DC: Dễ `8` · TB `12` · Khó `15` · Rất khó `18`).\n- **Tổ Đội & Độ Thân Thiết (`Bond 1 → 5`):** Bạn có thể chiêu mộ tối đa **3 đồng đội** (Tiền tuyến, Pháp sư, Trị liệu, Trinh sát). Đồng đội có lập trường và sĩ khí riêng (không mù quáng nghe lời). Cắm trại, chia chiến lợi phẩm công bằng và vượt sinh tử cùng nhau sẽ nâng `Bond`, mở khóa **Cảnh Lửa Trại** và **Liên Kích Tổ Đội**.\n- **Thám Hiểm Mê Cung (Labyrinth):** Trước khi xuống Mê Cung (Hạng D–S), hãy mua đủ **Đuốc Dầu**, **Lương Khô** và **Bình Dược**. Hết đuốc trong hầm tối sẽ bị phạt `+3 DC` cho mọi hành động; hết lương thực sẽ dính debuff *Kiệt Sức*.\n- **Tường Lửa Nhận Thức:** Suy nghĩ riêng, ký ức kiếp trước và bí mật trong hồ sơ chỉ có Quản Trò biết — NPC tuyệt đối không tự biết nếu bạn không để lộ.\n\n### Ví Dụ Cách Nhập Vai Cho Hai Nhánh\n\n> **Ví dụ nhánh Tensei (5–10 tuổi):** *\"Ta lẻn ra sau vườn cầm quyển Sách Nhập Môn Ma Pháp, thử nén Thủy Cầu đến khi cạn sạch ma lực để mở rộng bể MP mà không đọc thần chú.\"* → Quản Trò tung kiểm tra `Trí Tuệ` để tăng `mana_growth` và tiến gần **Vô Vịnh Ma Pháp**; khi muốn lớn lên, bạn chỉ cần gõ `/tua 2 năm tập luyện`.\n\n> **Ví dụ nhánh Isekai (Ngày đầu đặt chân):** *\"Ta giơ hai tay lên tỏ ý không có vũ khí, chỉ vào chai nước trong ba lô rồi chỉ vào miệng để xin nước và lắng nghe họ phát âm từ 'nước' trong Nhân Ngữ.\"* → Quản Trò tính tăng dần tiến độ `lang_human`, đồng thời cho phép bạn tận dụng kiến thức hiện đại hoặc tìm thợ rèn chế tạo Ma Cụ để bù lại **Dị Ứng Ma Lực**.\n\n---\n\n## 4. Bảng Lệnh Tiện Ích & Thẻ HTML Sổ Tay Mạo Hiểm Giả\n\nCác lượt chơi bình thường in văn bản + `<game_state>` để tiết kiệm token. Khi có cột mốc lớn *(Thăng cấp, Lên Hạng Hội, Lên bậc Bond, Học chiêu mới, Qua tầng Mê Cung)*, AI tự động xuất **Thẻ Thông Báo Hệ Thống** bằng HTML giấy da & vàng đồng. Ngoài ra bạn có thể gõ các lệnh sau (riêng lẻ hoặc kèm cuối hành động):\n\n| Lệnh | Công dụng |\n| :--- | :--- |\n| **`/status`** | Mở **Thẻ Mạo Hiểm Giả HTML** (Chỉ số, Ma Pháp/Kiếm Phái, Trạng thái Isekai/Tensei, Túi đồ) |\n| **`/map`** | Mở **Bản Đồ 6 Lục Địa Vatstell HTML** (Ngôn ngữ, độ nguy hiểm, vị trí hiện tại) |\n| **`/party`** | Mở **Sổ Tổ Đội & Độ Thân Thiết HTML** (HP/MP, Bond 1–5, Liên Kích, ghi chép ký ức) |\n| **`/quest`** | Mở **Bảng Ủy Thác & Mê Cung HTML** (Nhiệm vụ đang nhận, tầng Mê Cung, tiếp tế đuốc/lương thực) |\n| **`/shop`** | Mở **Quầy Giao Dịch / Thương Hội HTML** (Vũ khí, Ma cụ, Tiếp tế, túi tiền Vàng/Bạc/Đồng) |\n| **`/mode dễ \\| chuẩn \\| ác mộng`** | Thay đổi độ khó thế giới bất cứ lúc nào |\n| **`/dark nhẹ \\| vừa \\| nặng`** | Điều chỉnh độ khắc nghiệt/hắc ám trung cổ (mặc định `vừa`) |\n| **`/nsfw on \\| off \\| nhẹ \\| trung \\| nặng \\| R21`** | Bật/tắt chế độ trưởng thành (**mặc định TẮT**; gõ `/nsfw off` để dừng tức thì; tự khóa với nhân vật dưới 18 tuổi) |\n| **`/tua [thời gian / mốc tuổi]`** | Tua nhanh chặng đường, thời gian luyện tập hoặc cột mốc trưởng thành nhánh *Tensei* |\n| **`/recap`** | Dừng đẩy cảnh, tóm tắt gọn tình hình, tổ đội và đầu mối |\n| **`/gm [câu hỏi]`** | Hỏi OOC về luật hoặc bối cảnh mà không làm trôi lượt |\n\n---\n\n## 5. Chuyển Sang Phòng Chat Mới Không Mất Dữ Liệu\n\nKhi cuộc chơi kéo dài (50–100+ lượt), hãy mở file **`CHUYEN-SINH-PROMPT.md`** (hoặc tab *Lệnh Chuyển Sinh* trên Website) để xuất **Hồ Sơ Di Trú 10 Mục** từ phòng cũ rồi dán sang phòng mới — bảo toàn trọn vẹn chỉ số, Tổ Đội, Mê Cung, trình độ ngôn ngữ và Tường Lửa Nhận Thức của từng NPC.\n",
     "migration": "# Bộ Prompt Chuyển Sinh Phòng Chat — Vatstell Fantasy World\n\n> Dùng khi phiên chat Google AI Studio đã dài (50–100+ lượt) và bạn muốn chuyển sang phòng chat mới mà vẫn giữ nguyên 100% số liệu RPG, trạng thái nhánh **Isekai / Tensei**, Tổ Đội & Bond, tầng Mê Cung, trình độ ngôn ngữ và **Tường Lửa Nhận Thức** của từng NPC.\n\n---\n\n## PHẦN 1: DÁN VÀO CUỐI PHÒNG CHAT CŨ (XUẤT HỒ SƠ DI TRÚ 10 MỤC)\n\n```text\n(OOC: LỆNH CHUYỂN SINH PHÒNG CHAT — TỔNG KẾT TOÀN BỘ HỒ SƠ VATSTELL)\n\nHãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.\n- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.\n- KHÔNG dùng bất kỳ thẻ XML hay HTML nào trong bản tổng kết này (chỉ dùng văn bản thuần có đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc và sửa tay nếu cần).\n- TUYỆT ĐỐI KHÔNG tóm tắt qua loa và KHÔNG bịa chi tiết chưa từng xảy ra. Chỗ nào không nhớ chắc chắn, ghi thẳng: [Chưa rõ - cần người chơi bổ sung].\n\nHãy xuất bản HỒ SƠ DI TRÚ đầy đủ, sắc nét theo đúng 10 MỤC sau:\n\n====================================================================\nI. MỐC THỜI GIAN & VỊ TRÍ HIỆN TẠI\n====================================================================\n- Số lượt hiện tại (Turn):\n- Ngày / Tháng / Năm (Kỷ Nguyên Vatstell) & Buổi / Giờ cụ thể:\n- Thời tiết, ánh sáng và không khí hiện tại:\n- Vị trí chính xác: [Lục Địa] > [Vùng/Thành phố] > [Địa điểm cụ thể]\n\n====================================================================\nII. TRẠNG THÁI NHÂN VẬT CHÍNH & NHÁNH ISEKAI / TENSEI\n====================================================================\n- Tên nhân vật, Chủng tộc, Giới tính, Nhánh khởi đầu (Isekai hay Tensei), Độ khó thế giới:\n- Hạng Hội Mạo Hiểm Giả (F–S), Cấp độ (Level) & EXP (hiện tại / cần lên cấp):\n- HP (hiện tại / tối đa), MP (hiện tại / tối đa), Tiền tệ (Vàng / Bạc / Đồng):\n- 5 chỉ số thuộc tính: Thể Phách | Ma Lực | Trí Tuệ | Thân Pháp | Ý Chí (Đấu Khí)\n- Trạng thái đặc thù nhánh Isekai / Tensei:\n  + Nếu Tensei: Tuổi hiện tại, lượng Max MP tích lũy sớm (mana_growth), các hệ đã mở khóa Vô Vịnh Ma Pháp, mốc trưởng thành đã qua.\n  + Nếu Isekai: Trình độ ngôn ngữ từng lục địa (Nhân Ngữ %, Ma Ngữ %, Thú Ngữ %), mức Dị Ứng Ma Lực hiện tại, danh sách Vật phẩm hiện đại còn lại & tình trạng (pin/hư hại).\n- Toàn bộ Ma Pháp (ghi rõ từng hệ & bậc Sơ → Thần) và Tam Đại Kiếm Phái + Đấu Khí (Touki):\n- Trang bị đang mặc (Vũ khí, Giáp, Phụ kiện/Ma Cụ, tình trạng hư hỏng/dính máu):\n- Thương tích, Debuff hoặc Trạng thái đặc biệt đang chịu:\n- Toàn bộ Túi đồ hiện có (liệt kê đầy đủ từng món + số lượng chính xác):\n\n====================================================================\nIII. TỔ ĐỘI ĐỒNG HÀNH & ĐỘ THÂN THIẾT (PARTY & BOND)\n====================================================================\nLiệt kê từng thành viên hiện đang đi cùng Tổ Đội (và đồng đội cũ đã tách nhóm nếu có):\n- Tên, Chủng tộc, Vai trò chiến đấu, Trang bị/Kỹ năng chính.\n- HP / MP hiện tại, Thương tích/Debuff, Sĩ khí/Tâm trạng.\n- Bậc Độ Thân Thiết (Bond 1–5), các Cảnh Lửa Trại đã mở, Kỹ năng Liên Kích đã học.\n- Quy ước chia chiến lợi phẩm, lời hứa riêng hoặc xung đột nội bộ đang tồn tại.\n\n====================================================================\nIV. TRẠNG THÁI MÊ CUNG & TIẾP TẾ SINH TỒN (LABYRINTH)\n====================================================================\n- Đang ở trong Mê Cung hay ngoài thế giới mở?\n- Nếu đang ở trong Mê Cung: Tên Mê Cung, Hạng (D–S), Tầng hiện tại / Tổng tầng, loại phòng đang đứng, các phòng/bẫy/cửa ẩn đã mở trên tầng này.\n- Tiếp tế còn lại: Đuốc Dầu (số lượng), Lương Khô (ngày), Bình Máu/Ma Lực, Dụng cụ phá bẫy.\n- Các Mê Cung đã chinh phục trước đó và chiến lợi phẩm đặc biệt đã thu được.\n\n====================================================================\nV. BIÊN NIÊN SỬ HÀNH TRÌNH CHI TIẾT (THEO CHẶNG)\n====================================================================\nChia hành trình từ đầu game đến hiện tại thành từng CHẶNG rõ ràng (không nén 20–30 lượt thành 1 câu):\n- Địa điểm & thời điểm.\n- Các sự kiện bước ngoặt, cuộc chiến quan trọng, giao dịch và quyết định then chốt của người chơi.\n- Hậu quả dài hạn, thay đổi tâm lý nhân vật và chiến lợi phẩm lớn sau mỗi chặng.\n\n====================================================================\nVI. HỒ SƠ NPC & BẢO TOÀN TƯỜNG LỬA NHẬN THỨC\n====================================================================\nVới TỪNG NPC quan trọng đã gặp (bao gồm cả đồng đội Tổ Đội):\n1. Tên, ngoại hình đặc trưng, chủng tộc, thế lực & vị trí hiện tại.\n2. Tính cách cốt lõi, định kiến, cách xưng hô & khẩu khí riêng với nhân vật tôi.\n3. Thái độ thật sự, ấn tượng tốt và điểm đang nghi ngờ/khó chịu.\n4. Ký ức chung, ân tình, xích mích hoặc giao kèo đã lập.\n5. ĐIỀU NPC NÀY ĐÃ BIẾT (kèm nguồn rõ ràng: tận mắt thấy, nghe trực tiếp hay qua tin đồn).\n6. ĐIỀU NPC NÀY TUYỆT ĐỐI CHƯA BIẾT (ký ức tiền kiếp Tensei, thân phận dị giới Isekai, suy nghĩ nội tâm, chuyện diễn ra khi họ vắng mặt).\n\n====================================================================\nVII. DANH VỌNG CÁC THẾ LỰC & BIẾN ĐỘNG VATSTELL\n====================================================================\n- Điểm Danh Vọng & quan hệ hiện tại với: Hội Mạo Hiểm Giả | Vương Quốc Asura-Vatstell | Thánh Quốc Millis-Sol | Các Lãnh Chúa Ma Giới | Học Viện Ma Pháp Ranoa-Vatstell | Liên Minh Thương Hội.\n- Những thay đổi vĩnh viễn trên thế giới (người mất tích sau Đại Tai Họa đã tìm thấy, Boss/Mê Cung đã dọn sạch, tin đồn đang lan truyền giữa các lục địa kèm độ trễ).\n\n====================================================================\nVIII. NHIỆM VỤ, ỦY THÁC, GIAO KÈO & MANH MỐI CHƯA GIẢI\n====================================================================\n- Nhiệm vụ chính, Ủy thác Hội đang nhận (tiến độ, thời hạn, thù lao).\n- Nợ tiền, lời hứa, thư giới thiệu, manh mối về Đại Tai Họa hoặc bí ẩn chưa giải mã.\n\n====================================================================\nIX. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI\n====================================================================\n- Bối cảnh vật lý chính xác lúc dừng: phòng/đường/tầng Mê Cung, ánh sáng, âm thanh, vật dụng.\n- Danh sách toàn bộ người/đồng đội/quái đang có mặt (vị trí đứng/ngồi, khoảng cách, đồ đang cầm trên tay).\n- Trích chính xác 2–4 câu hành động hoặc lời thoại CUỐI CÙNG vừa diễn ra.\n- Nếu đang trong trận chiến dở: tên địch, Hiệp (Round), HP còn lại, điểm yếu đã lộ và trạng thái chiến trường.\n\n====================================================================\nX. GHI CHÚ VĂN PHONG, ĐỘ KHÓ & THỎA THUẬN OOC\n====================================================================\n- Mức `/mode` (Dễ/Chuẩn/Ác Mộng), mức `/dark` (Nhẹ/Vừa/Nặng), trạng thái `/nsfw` (Tắt hay mức nào).\n- Nhịp độ, độ dài lượt chơi và mọi yêu cầu OOC riêng của người chơi cần tiếp tục tuân thủ.\n```\n\n---\n\n## PHẦN 2: DÁN VÀO ĐẦU PHÒNG CHAT MỚI (NẠP HỒ SƠ & CHƠI TIẾP)\n\n> **Lưu ý:** Mở phòng chat mới (đã giữ nguyên hồ sơ nhân vật của bạn), kiểm tra lại bản Hồ Sơ 10 mục vừa xuất rồi gửi khối sau:\n\n```text\n(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC PHIÊN CHƠI VATSTELL TỪ PHÒNG CHAT CŨ)\n\nDưới đây là toàn bộ HỒ SƠ DI TRÚ 10 mục từ phòng chat trước. Hãy thực hiện đúng 5 yêu cầu:\n1. Ghi nhận toàn bộ thông tin bên dưới là CHÂN LÝ TUYỆT ĐỐI (canon) — cấm tự sửa, cấm xóa sự kiện cũ và cấm lệch số liệu.\n2. Tuân thủ tuyệt đối Tường Lửa Nhận Thức (<knowledge_control>) theo Mục VI: NPC chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.\n3. Giữ nguyên tính cách, khẩu khí, Bond và sĩ khí của Tổ Đội cùng mọi quy tắc nhập vai (cấm cướp thoại, cấm hỏi chọn A/B cuối lượt).\n4. Khôi phục chính xác 100% số liệu, trạng thái Isekai/Tensei, Tổ Đội, Mê Cung, tiếp tế và nhiệm vụ vào khối <game_state> cuối lượt.\n5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục IX), rồi tiếp tục câu chuyện tự nhiên ngay từ khoảnh khắc đó.\n\n--- BẮT ĐẦU HỒ SƠ DI TRÚ VATSTELL ---\n\n[Dán toàn bộ Hồ Sơ 10 mục từ phòng chat cũ vào đây]\n\n--- KẾT THÚC HỒ SƠ DI TRÚ VATSTELL ---\n```\n"
   },
   "meta": {
@@ -1069,37 +1124,37 @@ window.VATSTELL_DATA = {
       "title": "Thông Báo Hệ Thống (Tự động)",
       "command": "Tự xuất khi lên cấp / sự kiện lớn",
       "description": "Thẻ giấy da nhỏ gọn tự động hiện cuối lượt khi thăng hạng, học Ma Pháp/Kiếm Chiêu mới, tăng Bond hoặc vượt tầng Mê Cung.",
-      "html": "<div class=\"vs-toast\"><style>.vs-toast{font-family:Georgia,'Times New Roman',serif;max-width:560px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;outline:1px solid #D4C39A;outline-offset:-5px;border-radius:6px;padding:14px 18px;box-shadow:0 4px 14px rgba(35,27,18,.18)}.vs-toast-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #C8B282;padding-bottom:8px;margin-bottom:10px}.vs-toast-badge{background:#8E2424;color:#FAF4E4;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:3px;font-weight:700}.vs-toast-title{font-size:17px;font-weight:700;color:#5C3D0E;margin:0}.vs-toast-body{font-size:14px;line-height:1.55;margin:0 0 10px}.vs-toast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.vs-toast-pill{background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;padding:6px 10px;font-size:13px}.vs-toast-pill strong{color:#8E2424}<\/style><div class=\"vs-toast-top\"><h4 class=\"vs-toast-title\">THÔNG BÁO HỘI MẠO HIỂM GIẢ VATSTELL<\/h4><span class=\"vs-toast-badge\">CỘT MỐC MỚI<\/span><\/div><p class=\"vs-toast-body\">Bạn đã vượt qua kỳ kiểm tra thực chiến tại Lãnh địa Fittoa và lĩnh ngộ thành công <strong>Vô Vịnh Ma Pháp — Hệ Thủy<\/strong>.<\/p><div class=\"vs-toast-grid\"><div class=\"vs-toast-pill\">Hạng Hội: <strong>F → E<\/strong><\/div><div class=\"vs-toast-pill\">Bể Ma Lực: <strong>+45 Max MP<\/strong><\/div><div class=\"vs-toast-pill\">Kỹ năng mới: <strong>Thủy Đạn (Trung cấp)<\/strong><\/div><div class=\"vs-toast-pill\">Độ Thân Thiết: <strong>Eris Bond 2 → 3<\/strong><\/div><\/div><\/div>"
+      "html": "<div class=\"vs-toast\"><style>.vs-toast{font-family:Georgia,'Times New Roman',serif;max-width:560px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;outline:1px solid #D4C39A;outline-offset:-5px;border-radius:6px;padding:14px 18px;box-shadow:0 4px 14px rgba(35,27,18,.18)}.vs-toast-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #C8B282;padding-bottom:8px;margin-bottom:10px}.vs-toast-badge{background:#8E2424;color:#FAF4E4;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:3px;font-weight:700}.vs-toast-title{font-size:17px;font-weight:700;color:#5C3D0E;margin:0}.vs-toast-body{font-size:14px;line-height:1.55;margin:0 0 10px}.vs-toast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.vs-toast-pill{background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;padding:6px 10px;font-size:13px}.vs-toast-pill strong{color:#8E2424}</style><div class=\"vs-toast-top\"><h4 class=\"vs-toast-title\">THÔNG BÁO HỘI MẠO HIỂM GIẢ VATSTELL</h4><span class=\"vs-toast-badge\">CỘT MỐC MỚI</span></div><p class=\"vs-toast-body\">Bạn đã vượt qua kỳ kiểm tra thực chiến tại Lãnh địa Fittoa và lĩnh ngộ thành công <strong>Vô Vịnh Ma Pháp — Hệ Thủy</strong>.</p><div class=\"vs-toast-grid\"><div class=\"vs-toast-pill\">Hạng Hội: <strong>F → E</strong></div><div class=\"vs-toast-pill\">Bể Ma Lực: <strong>+45 Max MP</strong></div><div class=\"vs-toast-pill\">Kỹ năng mới: <strong>Thủy Đạn (Trung cấp)</strong></div><div class=\"vs-toast-pill\">Độ Thân Thiết: <strong>Eris Bond 2 → 3</strong></div></div></div>"
     },
     "status": {
       "title": "Thẻ Mạo Hiểm Giả (/status)",
       "command": "/status",
       "description": "Bảng hồ sơ đầy đủ dùng Tab CSS thuần (không JS): chuyển mượt giữa Chỉ Số, Nhánh Isekai/Tensei và Trang Bị.",
-      "html": "<div class=\"vs-card\"><style>.vs-card{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;outline:1px solid #C8B282;outline-offset:-6px;border-radius:8px;padding:18px 20px;box-shadow:0 6px 18px rgba(35,27,18,.2)}.vs-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px double #8B6914;padding-bottom:10px;margin-bottom:14px}.vs-name{font-size:20px;font-weight:700;margin:0;color:#231B12}.vs-sub{font-size:13px;color:#5A4A38;margin:3px 0 0}.vs-seal{width:46px;height:46px;border-radius:50%;background:#8E2424;color:#FAF4E4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:2px dashed #E5C17B;line-height:1.05;font-size:11px}.vs-seal b{font-size:17px}.vs-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.vs-bar-box{background:#FAF4E4;border:1px solid #C8B282;border-radius:5px;padding:7px 9px;font-size:12px}.vs-track{height:7px;background:#DFD1AF;border-radius:4px;overflow:hidden;margin-top:4px}.vs-fill-hp{height:100%;width:88%;background:#9B2C2C}.vs-fill-mp{height:100%;width:74%;background:#2B5C8F}.vs-fill-exp{height:100%;width:62%;background:#B8860B}.vs-tabs input{display:none}.vs-tab-labels{display:flex;gap:6px;border-bottom:1px solid #C8B282;margin-bottom:12px}.vs-tab-labels label{cursor:pointer;padding:6px 12px;font-size:13px;font-weight:700;background:#E8DBB8;border:1px solid #C8B282;border-bottom:none;border-radius:5px 5px 0 0;color:#5A4A38}.vs-panel{display:none;font-size:13.5px;line-height:1.55}.vs-tabs #vst1:checked ~ .vs-tab-labels label[for='vst1'],.vs-tabs #vst2:checked ~ .vs-tab-labels label[for='vst2'],.vs-tabs #vst3:checked ~ .vs-tab-labels label[for='vst3']{background:#FAF4E4;color:#8E2424;border-color:#8B6914}.vs-tabs #vst1:checked ~ .vs-p1,.vs-tabs #vst2:checked ~ .vs-p2,.vs-tabs #vst3:checked ~ .vs-p3{display:block}.vs-stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.vs-stat{background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;text-align:center;padding:6px 4px}.vs-stat span{display:block;font-size:11px;color:#5A4A38}.vs-stat b{font-size:16px;color:#231B12}<\/style><div class=\"vs-head\"><div><h3 class=\"vs-name\">Aelric Greyrat<\/h3><p class=\"vs-sub\">Nhân Tộc · Nhánh <strong>Tensei (Chuyển Sinh)<\/strong> · 12 tuổi · Lv.5<\/p><\/div><div class=\"vs-seal\"><span>HẠNG<\/span><b>D<\/b><\/div><\/div><div class=\"vs-bars\"><div class=\"vs-bar-box\">HP: <strong>176 / 200<\/strong><div class=\"vs-track\"><div class=\"vs-fill-hp\"><\/div><\/div><\/div><div class=\"vs-bar-box\">MP: <strong>280 / 380<\/strong><div class=\"vs-track\"><div class=\"vs-fill-mp\"><\/div><\/div><\/div><div class=\"vs-bar-box\">EXP: <strong>310 / 500<\/strong><div class=\"vs-track\"><div class=\"vs-fill-exp\"><\/div><\/div><\/div><\/div><div class=\"vs-tabs\"><input type=\"radio\" name=\"vs-st\" id=\"vst1\" checked><input type=\"radio\" name=\"vs-st\" id=\"vst2\"><input type=\"radio\" name=\"vs-st\" id=\"vst3\"><div class=\"vs-tab-labels\"><label for=\"vst1\">Chỉ Số &amp; Kỹ Năng<\/label><label for=\"vst2\">Nhánh Tensei<\/label><label for=\"vst3\">Trang Bị &amp; Túi<\/label><\/div><div class=\"vs-panel vs-p1\"><div class=\"vs-stat-grid\"><div class=\"vs-stat\"><span>Thể<\/span><b>10<\/b><\/div><div class=\"vs-stat\"><span>Ma<\/span><b>14<\/b><\/div><div class=\"vs-stat\"><span>Trí<\/span><b>13<\/b><\/div><div class=\"vs-stat\"><span>Thân<\/span><b>9<\/b><\/div><div class=\"vs-stat\"><span>Ý Chí<\/span><b>10<\/b><\/div><\/div><p><strong>Ma Pháp:<\/strong> Thủy (Cao cấp · <em>Vô Vịnh<\/em>), Thổ (Trung cấp · <em>Vô Vịnh<\/em>), Trị Liệu (Sơ cấp).<\/p><p><strong>Kiếm Phái:<\/strong> Kiếm Thần Phái (Sơ cấp) · Đấu Khí: Chưa thức tỉnh.<\/p><\/div><div class=\"vs-panel vs-p2\"><p><strong>Tích Lũy Ma Lực Sớm:<\/strong> +180 Max MP (luyện cạn MP từ năm 6 tuổi).<\/p><p><strong>Ngôn ngữ:<\/strong> Nhân Ngữ 100% · Ma Ngữ 35% (đang học tại Rikarisu).<\/p><p><strong>Giai đoạn:<\/strong> Thiếu Niên (12 tuổi) · <em>Dị Ứng Ma Lực: Không<\/em>.<\/p><\/div><div class=\"vs-panel vs-p3\"><p><strong>Vũ khí:<\/strong> Trượng Gỗ Đỏ Khảm Ma Thạch Lam (+2 Ma Pháp Thủy).<\/p><p><strong>Túi tiền:<\/strong> 2 Vàng · 8 Bạc · 45 Đồng.<\/p><p><strong>Hành trang:<\/strong> 4x Đuốc Dầu, 5x Lương Khô, 3x Bình Dược Sơ Cấp, Thẻ Hội Hạng D.<\/p><\/div><\/div><\/div>"
+      "html": "<div class=\"vs-card\"><style>.vs-card{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;outline:1px solid #C8B282;outline-offset:-6px;border-radius:8px;padding:18px 20px;box-shadow:0 6px 18px rgba(35,27,18,.2)}.vs-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px double #8B6914;padding-bottom:10px;margin-bottom:14px}.vs-name{font-size:20px;font-weight:700;margin:0;color:#231B12}.vs-sub{font-size:13px;color:#5A4A38;margin:3px 0 0}.vs-seal{width:46px;height:46px;border-radius:50%;background:#8E2424;color:#FAF4E4;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:2px dashed #E5C17B;line-height:1.05;font-size:11px}.vs-seal b{font-size:17px}.vs-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.vs-bar-box{background:#FAF4E4;border:1px solid #C8B282;border-radius:5px;padding:7px 9px;font-size:12px}.vs-track{height:7px;background:#DFD1AF;border-radius:4px;overflow:hidden;margin-top:4px}.vs-fill-hp{height:100%;width:88%;background:#9B2C2C}.vs-fill-mp{height:100%;width:74%;background:#2B5C8F}.vs-fill-exp{height:100%;width:62%;background:#B8860B}.vs-tabs input{display:none}.vs-tab-labels{display:flex;gap:6px;border-bottom:1px solid #C8B282;margin-bottom:12px}.vs-tab-labels label{cursor:pointer;padding:6px 12px;font-size:13px;font-weight:700;background:#E8DBB8;border:1px solid #C8B282;border-bottom:none;border-radius:5px 5px 0 0;color:#5A4A38}.vs-panel{display:none;font-size:13.5px;line-height:1.55}.vs-tabs #vst1:checked ~ .vs-tab-labels label[for='vst1'],.vs-tabs #vst2:checked ~ .vs-tab-labels label[for='vst2'],.vs-tabs #vst3:checked ~ .vs-tab-labels label[for='vst3']{background:#FAF4E4;color:#8E2424;border-color:#8B6914}.vs-tabs #vst1:checked ~ .vs-p1,.vs-tabs #vst2:checked ~ .vs-p2,.vs-tabs #vst3:checked ~ .vs-p3{display:block}.vs-stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.vs-stat{background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;text-align:center;padding:6px 4px}.vs-stat span{display:block;font-size:11px;color:#5A4A38}.vs-stat b{font-size:16px;color:#231B12}</style><div class=\"vs-head\"><div><h3 class=\"vs-name\">Aelric Greyrat</h3><p class=\"vs-sub\">Nhân Tộc · Nhánh <strong>Tensei (Chuyển Sinh)</strong> · 12 tuổi · Lv.5</p></div><div class=\"vs-seal\"><span>HẠNG</span><b>D</b></div></div><div class=\"vs-bars\"><div class=\"vs-bar-box\">HP: <strong>176 / 200</strong><div class=\"vs-track\"><div class=\"vs-fill-hp\"></div></div></div><div class=\"vs-bar-box\">MP: <strong>280 / 380</strong><div class=\"vs-track\"><div class=\"vs-fill-mp\"></div></div></div><div class=\"vs-bar-box\">EXP: <strong>310 / 500</strong><div class=\"vs-track\"><div class=\"vs-fill-exp\"></div></div></div></div><div class=\"vs-tabs\"><input type=\"radio\" name=\"vs-st\" id=\"vst1\" checked><input type=\"radio\" name=\"vs-st\" id=\"vst2\"><input type=\"radio\" name=\"vs-st\" id=\"vst3\"><div class=\"vs-tab-labels\"><label for=\"vst1\">Chỉ Số &amp; Kỹ Năng</label><label for=\"vst2\">Nhánh Tensei</label><label for=\"vst3\">Trang Bị &amp; Túi</label></div><div class=\"vs-panel vs-p1\"><div class=\"vs-stat-grid\"><div class=\"vs-stat\"><span>Thể</span><b>10</b></div><div class=\"vs-stat\"><span>Ma</span><b>14</b></div><div class=\"vs-stat\"><span>Trí</span><b>13</b></div><div class=\"vs-stat\"><span>Thân</span><b>9</b></div><div class=\"vs-stat\"><span>Ý Chí</span><b>10</b></div></div><p><strong>Ma Pháp:</strong> Thủy (Cao cấp · <em>Vô Vịnh</em>), Thổ (Trung cấp · <em>Vô Vịnh</em>), Trị Liệu (Sơ cấp).</p><p><strong>Kiếm Phái:</strong> Kiếm Thần Phái (Sơ cấp) · Đấu Khí: Chưa thức tỉnh.</p></div><div class=\"vs-panel vs-p2\"><p><strong>Tích Lũy Ma Lực Sớm:</strong> +180 Max MP (luyện cạn MP từ năm 6 tuổi).</p><p><strong>Ngôn ngữ:</strong> Nhân Ngữ 100% · Ma Ngữ 35% (đang học tại Rikarisu).</p><p><strong>Giai đoạn:</strong> Thiếu Niên (12 tuổi) · <em>Dị Ứng Ma Lực: Không</em>.</p></div><div class=\"vs-panel vs-p3\"><p><strong>Vũ khí:</strong> Trượng Gỗ Đỏ Khảm Ma Thạch Lam (+2 Ma Pháp Thủy).</p><p><strong>Túi tiền:</strong> 2 Vàng · 8 Bạc · 45 Đồng.</p><p><strong>Hành trang:</strong> 4x Đuốc Dầu, 5x Lương Khô, 3x Bình Dược Sơ Cấp, Thẻ Hội Hạng D.</p></div></div></div>"
     },
     "map": {
       "title": "Bản Đồ Lục Đại Lục (/map)",
       "command": "/map",
       "description": "Bản đồ tương tác 6 Lục Địa Vatstell dùng thẻ <details> thuần HTML để mở xem ngôn ngữ, độ nguy hiểm và địa danh.",
-      "html": "<div class=\"vs-map\"><style>.vs-map{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-map-h{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center}.vs-pin{background:#8E2424;color:#FAF4E4;font-size:11px;padding:3px 8px;border-radius:4px}.vs-map details{background:#FAF4E4;border:1px solid #C8B282;border-radius:5px;padding:8px 12px;margin-bottom:8px}.vs-map summary{cursor:pointer;font-weight:700;font-size:14px;color:#231B12}.vs-map p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#3E3022}<\/style><div class=\"vs-map-h\"><span>BẢN ĐỒ LỤC ĐẠI LỤC VATSTELL<\/span><span class=\"vs-pin\">VỊ TRÍ: MA GIỚI · RIKARISU<\/span><\/div><details open><summary>1. Ma Giới Lục Địa — Xứ Quỷ Bất Tử [Nguy hiểm: C–S · Hiện tại]<\/summary><p><strong>Ngôn ngữ:<\/strong> Ma Ngữ · <strong>Địa điểm nổi bật:<\/strong> Thành phố Rikarisu, Vùng đất Đỏ, Cảng Wind. Quái vật dày đặc, tiền thưởng Hội rất cao.<\/p><\/details><details><summary>2. Trung Tâm Lục Địa — Vương Quốc Asura-Vatstell [Nguy hiểm: F–C]<\/summary><p><strong>Ngôn ngữ:<\/strong> Nhân Ngữ · <strong>Địa điểm:<\/strong> Vương đô Asura, Lãnh địa Fittoa, Thành phố Ma Pháp Ranoa-Vatstell, Thánh Địa Kiếm Thần.<\/p><\/details><details><summary>3. Thánh Quốc Millis-Sol &amp; Đại Rừng Thú Tộc [Nguy hiểm: E–B]<\/summary><p><strong>Ngôn ngữ:<\/strong> Nhân Ngữ / Thú Ngữ · <strong>Địa điểm:<\/strong> Thánh Đô Millishion (bài xích Ma Tộc), Làng Đại Thụ Doldia.<\/p><\/details><details><summary>4. Hoang Mạc Begaritt — Thánh Địa Mê Cung [Nguy hiểm: B–S]<\/summary><p><strong>Ngôn ngữ:<\/strong> Nhân Ngữ / Cổ Ngữ · <strong>Địa điểm:<\/strong> Ốc đảo Rapan, Mê Cung Dịch Chuyển, Mê Cung Thánh Tích.<\/p><\/details><details><summary>5. Thiên Giới Lục Địa &amp; 6. Hải Tộc Quần Đảo [Nguy hiểm: D–A]<\/summary><p><strong>Ngôn ngữ:<\/strong> Thiên Ngữ / Hải Ngữ · Tuyến vượt biển nối các lục địa và cao nguyên mây phủ.<\/p><\/details><\/div>"
+      "html": "<div class=\"vs-map\"><style>.vs-map{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-map-h{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center}.vs-pin{background:#8E2424;color:#FAF4E4;font-size:11px;padding:3px 8px;border-radius:4px}.vs-map details{background:#FAF4E4;border:1px solid #C8B282;border-radius:5px;padding:8px 12px;margin-bottom:8px}.vs-map summary{cursor:pointer;font-weight:700;font-size:14px;color:#231B12}.vs-map p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#3E3022}</style><div class=\"vs-map-h\"><span>BẢN ĐỒ LỤC ĐẠI LỤC VATSTELL</span><span class=\"vs-pin\">VỊ TRÍ: MA GIỚI · RIKARISU</span></div><details open><summary>1. Ma Giới Lục Địa — Xứ Quỷ Bất Tử [Nguy hiểm: C–S · Hiện tại]</summary><p><strong>Ngôn ngữ:</strong> Ma Ngữ · <strong>Địa điểm nổi bật:</strong> Thành phố Rikarisu, Vùng đất Đỏ, Cảng Wind. Quái vật dày đặc, tiền thưởng Hội rất cao.</p></details><details><summary>2. Trung Tâm Lục Địa — Vương Quốc Asura-Vatstell [Nguy hiểm: F–C]</summary><p><strong>Ngôn ngữ:</strong> Nhân Ngữ · <strong>Địa điểm:</strong> Vương đô Asura, Lãnh địa Fittoa, Thành phố Ma Pháp Ranoa-Vatstell, Thánh Địa Kiếm Thần.</p></details><details><summary>3. Thánh Quốc Millis-Sol &amp; Đại Rừng Thú Tộc [Nguy hiểm: E–B]</summary><p><strong>Ngôn ngữ:</strong> Nhân Ngữ / Thú Ngữ · <strong>Địa điểm:</strong> Thánh Đô Millishion (bài xích Ma Tộc), Làng Đại Thụ Doldia.</p></details><details><summary>4. Hoang Mạc Begaritt — Thánh Địa Mê Cung [Nguy hiểm: B–S]</summary><p><strong>Ngôn ngữ:</strong> Nhân Ngữ / Cổ Ngữ · <strong>Địa điểm:</strong> Ốc đảo Rapan, Mê Cung Dịch Chuyển, Mê Cung Thánh Tích.</p></details><details><summary>5. Thiên Giới Lục Địa &amp; 6. Hải Tộc Quần Đảo [Nguy hiểm: D–A]</summary><p><strong>Ngôn ngữ:</strong> Thiên Ngữ / Hải Ngữ · Tuyến vượt biển nối các lục địa và cao nguyên mây phủ.</p></details></div>"
     },
     "party": {
       "title": "Sổ Tổ Đội & Bond (/party)",
       "command": "/party",
       "description": "Hiển thị 3 đồng đội, thanh HP/MP, bậc Thân Thiết (Bond 1–5), Liên Kích mở khóa và ghi chép Lửa Trại.",
-      "html": "<div class=\"vs-party\"><style>.vs-party{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-party h3{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:7px}.vs-mem{background:#FAF4E4;border:1px solid #C8B282;border-radius:6px;padding:10px 12px;margin-bottom:10px}.vs-mem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.vs-mem-name{font-weight:700;font-size:15px}.vs-bond{color:#8E2424;font-weight:700;font-size:13px}.vs-mem-meta{font-size:12.5px;color:#5A4A38;margin-bottom:6px}.vs-mem details{font-size:12.5px;margin-top:6px;border-top:1px dashed #D4C39A;padding-top:5px}.vs-mem summary{cursor:pointer;color:#8B6914;font-weight:700}<\/style><h3>SỔ TỔ ĐỘI &amp; KÝ ỨC ĐỒNG HÀNH (3/3)<\/h3><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Isolde Boreas — Kiếm Sĩ Tiền Tuyến<\/span><span class=\"vs-bond\">Bond 4/5 ★★★★☆<\/span><\/div><div class=\"vs-mem-meta\">HP 210/210 · MP 45/45 · Kiếm Thần Phái (Cao cấp) · Sĩ khí: Hăng hái<\/div><details><summary>Liên Kích &amp; Ký ức Lửa Trại<\/summary><p><strong>Liên Kích:<\/strong> <em>Băng Tiễn Trảm<\/em> (Thủy Đạn + Nhất Kích Kiếm Thần). <strong>Ghi chú:<\/strong> Đã hứa cùng nhau trở về Trung Tâm Lục Địa sau Đại Tai Họa.<\/p><\/details><\/div><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Valkar — Chiến Binh Ma Tộc (Thương Thủ)<\/span><span class=\"vs-bond\">Bond 3/5 ★★★☆☆<\/span><\/div><div class=\"vs-mem-meta\">HP 290/310 · MP 60/60 · Bắc Thần Phái (Thánh cấp) · Sĩ khí: Bình tĩnh<\/div><details><summary>Liên Kích &amp; Ký ức Lửa Trại<\/summary><p><strong>Liên Kích:<\/strong> <em>Phá Giáp Hộ Thuẫn<\/em>. <strong>Ghi chú:<\/strong> Nghiêm khắc về kỷ luật Mê Cung, tuyệt đối không bỏ mặc trẻ nhỏ.<\/p><\/details><\/div><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Lyra — Pháp Sư Trị Liệu Millis<\/span><span class=\"vs-bond\">Bond 2/5 ★★☆☆☆<\/span><\/div><div class=\"vs-mem-meta\">HP 130/130 · MP 195/220 · Trị Liệu (Cao cấp) · Sĩ khí: Thận trọng<\/div><details><summary>Liên Kích &amp; Ký ức Lửa Trại<\/summary><p><strong>Ghi chú:<\/strong> Vẫn còn dè chừng Ma Tộc nhưng đã tin tưởng tài chỉ huy của bạn.<\/p><\/details><\/div><\/div>"
+      "html": "<div class=\"vs-party\"><style>.vs-party{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-party h3{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:7px}.vs-mem{background:#FAF4E4;border:1px solid #C8B282;border-radius:6px;padding:10px 12px;margin-bottom:10px}.vs-mem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}.vs-mem-name{font-weight:700;font-size:15px}.vs-bond{color:#8E2424;font-weight:700;font-size:13px}.vs-mem-meta{font-size:12.5px;color:#5A4A38;margin-bottom:6px}.vs-mem details{font-size:12.5px;margin-top:6px;border-top:1px dashed #D4C39A;padding-top:5px}.vs-mem summary{cursor:pointer;color:#8B6914;font-weight:700}</style><h3>SỔ TỔ ĐỘI &amp; KÝ ỨC ĐỒNG HÀNH (3/3)</h3><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Isolde Boreas — Kiếm Sĩ Tiền Tuyến</span><span class=\"vs-bond\">Bond 4/5 ★★★★☆</span></div><div class=\"vs-mem-meta\">HP 210/210 · MP 45/45 · Kiếm Thần Phái (Cao cấp) · Sĩ khí: Hăng hái</div><details><summary>Liên Kích &amp; Ký ức Lửa Trại</summary><p><strong>Liên Kích:</strong> <em>Băng Tiễn Trảm</em> (Thủy Đạn + Nhất Kích Kiếm Thần). <strong>Ghi chú:</strong> Đã hứa cùng nhau trở về Trung Tâm Lục Địa sau Đại Tai Họa.</p></details></div><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Valkar — Chiến Binh Ma Tộc (Thương Thủ)</span><span class=\"vs-bond\">Bond 3/5 ★★★☆☆</span></div><div class=\"vs-mem-meta\">HP 290/310 · MP 60/60 · Bắc Thần Phái (Thánh cấp) · Sĩ khí: Bình tĩnh</div><details><summary>Liên Kích &amp; Ký ức Lửa Trại</summary><p><strong>Liên Kích:</strong> <em>Phá Giáp Hộ Thuẫn</em>. <strong>Ghi chú:</strong> Nghiêm khắc về kỷ luật Mê Cung, tuyệt đối không bỏ mặc trẻ nhỏ.</p></details></div><div class=\"vs-mem\"><div class=\"vs-mem-top\"><span class=\"vs-mem-name\">Lyra — Pháp Sư Trị Liệu Millis</span><span class=\"vs-bond\">Bond 2/5 ★★☆☆☆</span></div><div class=\"vs-mem-meta\">HP 130/130 · MP 195/220 · Trị Liệu (Cao cấp) · Sĩ khí: Thận trọng</div><details><summary>Liên Kích &amp; Ký ức Lửa Trại</summary><p><strong>Ghi chú:</strong> Vẫn còn dè chừng Ma Tộc nhưng đã tin tưởng tài chỉ huy của bạn.</p></details></div></div>"
     },
     "quest": {
       "title": "Ủy Thác & Mê Cung (/quest)",
       "command": "/quest",
       "description": "Bảng ủy thác Hội Mạo Hiểm Giả kết hợp khung theo dõi tầng Mê Cung và tiếp tế sinh tồn (Đuốc, Lương thực, Dược).",
-      "html": "<div class=\"vs-quest\"><style>.vs-quest{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-quest h3{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:7px}.vs-lab{background:#231B12;color:#F4EBD0;border:1px solid #B8860B;border-radius:6px;padding:11px 14px;margin-bottom:12px}.vs-lab-t{color:#E5C17B;font-weight:700;font-size:14px;margin-bottom:6px}.vs-sup{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}.vs-qcard{background:#FAF4E4;border-left:4px solid #8E2424;border-top:1px solid #C8B282;border-right:1px solid #C8B282;border-bottom:1px solid #C8B282;border-radius:0 5px 5px 0;padding:10px 12px;margin-bottom:8px;font-size:13.5px}.vs-qtag{display:inline-block;background:#8B6914;color:#FAF4E4;font-size:11px;padding:1px 7px;border-radius:3px;margin-right:6px}<\/style><h3>BẢNG ỦY THÁC &amp; MÊ CUNG<\/h3><div class=\"vs-lab\"><div class=\"vs-lab-t\">MÊ CUNG ĐANG THÁM HIỂM: HẦM MỘ CÁT ĐỎ (HẠNG C) — TẦNG 3 / 5<\/div><div class=\"vs-sup\"><span>Phòng hiện tại: <strong>Hành lang Bẫy Đá<\/strong><\/span><span>Đuốc: <strong>4<\/strong><\/span><span>Lương khô: <strong>3 ngày<\/strong><\/span><span>Bình Máu: <strong>5<\/strong><\/span><\/div><\/div><div class=\"vs-qcard\"><span class=\"vs-qtag\">CHÍNH TUYẾN<\/span><strong>Dấu Vết Sau Đại Tai Họa<\/strong><p style=\"margin:5px 0 0\">Tìm manh mối người thân mất tích tại cảng Rikarisu và thu thập mảnh Ma Trận cổ trong Hầm Mộ Cát Đỏ.<\/p><\/div><div class=\"vs-qcard\"><span class=\"vs-qtag\">HẠNG C<\/span><strong>Thu Thập 3 Tinh Hạch Chiến Binh Xương<\/strong><p style=\"margin:5px 0 0\">Tiến độ: 2/3 · Thù lao: 3 Vàng + 120 Danh Vọng Hội.<\/p><\/div><\/div>"
+      "html": "<div class=\"vs-quest\"><style>.vs-quest{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-quest h3{margin:0 0 12px;font-size:18px;border-bottom:2px double #8B6914;padding-bottom:7px}.vs-lab{background:#231B12;color:#F4EBD0;border:1px solid #B8860B;border-radius:6px;padding:11px 14px;margin-bottom:12px}.vs-lab-t{color:#E5C17B;font-weight:700;font-size:14px;margin-bottom:6px}.vs-sup{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px}.vs-qcard{background:#FAF4E4;border-left:4px solid #8E2424;border-top:1px solid #C8B282;border-right:1px solid #C8B282;border-bottom:1px solid #C8B282;border-radius:0 5px 5px 0;padding:10px 12px;margin-bottom:8px;font-size:13.5px}.vs-qtag{display:inline-block;background:#8B6914;color:#FAF4E4;font-size:11px;padding:1px 7px;border-radius:3px;margin-right:6px}</style><h3>BẢNG ỦY THÁC &amp; MÊ CUNG</h3><div class=\"vs-lab\"><div class=\"vs-lab-t\">MÊ CUNG ĐANG THÁM HIỂM: HẦM MỘ CÁT ĐỎ (HẠNG C) — TẦNG 3 / 5</div><div class=\"vs-sup\"><span>Phòng hiện tại: <strong>Hành lang Bẫy Đá</strong></span><span>Đuốc: <strong>4</strong></span><span>Lương khô: <strong>3 ngày</strong></span><span>Bình Máu: <strong>5</strong></span></div></div><div class=\"vs-qcard\"><span class=\"vs-qtag\">CHÍNH TUYẾN</span><strong>Dấu Vết Sau Đại Tai Họa</strong><p style=\"margin:5px 0 0\">Tìm manh mối người thân mất tích tại cảng Rikarisu và thu thập mảnh Ma Trận cổ trong Hầm Mộ Cát Đỏ.</p></div><div class=\"vs-qcard\"><span class=\"vs-qtag\">HẠNG C</span><strong>Thu Thập 3 Tinh Hạch Chiến Binh Xương</strong><p style=\"margin:5px 0 0\">Tiến độ: 2/3 · Thù lao: 3 Vàng + 120 Danh Vọng Hội.</p></div></div>"
     },
     "shop": {
       "title": "Quầy Giao Dịch (/shop)",
       "command": "/shop",
       "description": "Cửa hàng thương hội dùng Tab CSS thuần chia danh mục Vũ Khí, Ma Cụ và Tiếp Tế Mê Cung kèm túi tiền hiện tại.",
-      "html": "<div class=\"vs-shop\"><style>.vs-shop{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-shop-h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px double #8B6914;padding-bottom:8px;margin-bottom:12px}.vs-purse{background:#FAF4E4;border:1px solid #8B6914;padding:4px 10px;border-radius:4px;font-size:13px;font-weight:700;color:#5C3D0E}.vs-stabs input{display:none}.vs-slabels{display:flex;gap:6px;margin-bottom:10px}.vs-slabels label{cursor:pointer;padding:5px 11px;font-size:13px;font-weight:700;background:#E8DBB8;border:1px solid #C8B282;border-radius:4px}.vs-sp{display:none}.vs-stabs #vss1:checked ~ .vs-slabels label[for='vss1'],.vs-stabs #vss2:checked ~ .vs-slabels label[for='vss2']{background:#8E2424;color:#FAF4E4;border-color:#8E2424}.vs-stabs #vss1:checked ~ .vs-sp1,.vs-stabs #vss2:checked ~ .vs-sp2{display:block}.vs-row{display:flex;justify-content:space-between;background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;padding:8px 10px;margin-bottom:6px;font-size:13px}<\/style><div class=\"vs-shop-h\"><strong style=\"font-size:17px\">THƯƠNG HỘI RIKARISU — QUẦY MẠO HIỂM GIẢ<\/strong><span class=\"vs-purse\">Túi: 2 Vàng · 8 Bạc · 45 Đồng<\/span><\/div><div class=\"vs-stabs\"><input type=\"radio\" name=\"vs-sh\" id=\"vss1\" checked><input type=\"radio\" name=\"vs-sh\" id=\"vss2\"><div class=\"vs-slabels\"><label for=\"vss1\">Tiếp Tế Mê Cung<\/label><label for=\"vss2\">Ma Cụ &amp; Đặc Dụng Isekai<\/label><\/div><div class=\"vs-sp vs-sp1\"><div class=\"vs-row\"><span><strong>Đuốc Dầu Mê Cung<\/strong> — Duy trì sáng 1 tầng<\/span><strong>10 Đồng<\/strong><\/div><div class=\"vs-row\"><span><strong>Lương Khô Mạo Hiểm Giả<\/strong> — Hồi 30% HP/MP tại Lửa Trại<\/span><strong>15 Đồng<\/strong><\/div><div class=\"vs-row\"><span><strong>Bình Dược Hồi Phục Sơ Cấp<\/strong> — Hồi ngay 60 HP<\/span><strong>1 Bạc<\/strong><\/div><\/div><div class=\"vs-sp vs-sp2\"><div class=\"vs-row\"><span><strong>Dược Thảo Thích Nghi Ma Khí<\/strong> — Giảm Dị Ứng Ma Lực<\/span><strong>5 Bạc<\/strong><\/div><div class=\"vs-row\"><span><strong>Cuộn Phép Kết Giới (1 lần)<\/strong> — Không tốn MP người dùng<\/span><strong>1 Vàng 5 Bạc<\/strong><\/div><div class=\"vs-row\"><span><strong>Nhẫn Phiên Dịch Sơ Khai<\/strong> — +25% hiểu ngôn ngữ bản địa<\/span><strong>3 Vàng<\/strong><\/div><\/div><\/div><\/div>"
+      "html": "<div class=\"vs-shop\"><style>.vs-shop{font-family:Georgia,'Times New Roman',serif;max-width:640px;margin:10px auto;background:#F4EBD0;color:#231B12;border:2px solid #8B6914;border-radius:8px;padding:16px 18px}.vs-shop-h{display:flex;justify-content:space-between;align-items:center;border-bottom:2px double #8B6914;padding-bottom:8px;margin-bottom:12px}.vs-purse{background:#FAF4E4;border:1px solid #8B6914;padding:4px 10px;border-radius:4px;font-size:13px;font-weight:700;color:#5C3D0E}.vs-stabs input{display:none}.vs-slabels{display:flex;gap:6px;margin-bottom:10px}.vs-slabels label{cursor:pointer;padding:5px 11px;font-size:13px;font-weight:700;background:#E8DBB8;border:1px solid #C8B282;border-radius:4px}.vs-sp{display:none}.vs-stabs #vss1:checked ~ .vs-slabels label[for='vss1'],.vs-stabs #vss2:checked ~ .vs-slabels label[for='vss2']{background:#8E2424;color:#FAF4E4;border-color:#8E2424}.vs-stabs #vss1:checked ~ .vs-sp1,.vs-stabs #vss2:checked ~ .vs-sp2{display:block}.vs-row{display:flex;justify-content:space-between;background:#FAF4E4;border:1px solid #C8B282;border-radius:4px;padding:8px 10px;margin-bottom:6px;font-size:13px}</style><div class=\"vs-shop-h\"><strong style=\"font-size:17px\">THƯƠNG HỘI RIKARISU — QUẦY MẠO HIỂM GIẢ</strong><span class=\"vs-purse\">Túi: 2 Vàng · 8 Bạc · 45 Đồng</span></div><div class=\"vs-stabs\"><input type=\"radio\" name=\"vs-sh\" id=\"vss1\" checked><input type=\"radio\" name=\"vs-sh\" id=\"vss2\"><div class=\"vs-slabels\"><label for=\"vss1\">Tiếp Tế Mê Cung</label><label for=\"vss2\">Ma Cụ &amp; Đặc Dụng Isekai</label></div><div class=\"vs-sp vs-sp1\"><div class=\"vs-row\"><span><strong>Đuốc Dầu Mê Cung</strong> — Duy trì sáng 1 tầng</span><strong>10 Đồng</strong></div><div class=\"vs-row\"><span><strong>Lương Khô Mạo Hiểm Giả</strong> — Hồi 30% HP/MP tại Lửa Trại</span><strong>15 Đồng</strong></div><div class=\"vs-row\"><span><strong>Bình Dược Hồi Phục Sơ Cấp</strong> — Hồi ngay 60 HP</span><strong>1 Bạc</strong></div></div><div class=\"vs-sp vs-sp2\"><div class=\"vs-row\"><span><strong>Dược Thảo Thích Nghi Ma Khí</strong> — Giảm Dị Ứng Ma Lực</span><strong>5 Bạc</strong></div><div class=\"vs-row\"><span><strong>Cuộn Phép Kết Giới (1 lần)</strong> — Không tốn MP người dùng</span><strong>1 Vàng 5 Bạc</strong></div><div class=\"vs-row\"><span><strong>Nhẫn Phiên Dịch Sơ Khai</strong> — +25% hiểu ngôn ngữ bản địa</span><strong>3 Vàng</strong></div></div></div></div>"
     }
   }
 };
@@ -1237,7 +1292,7 @@ window.VATSTELL_DATA = {
     return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/"/g, "&quot;")
-      .replace(/<\/g, "&lt;")
+      .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
   }
 
@@ -1311,12 +1366,12 @@ window.VATSTELL_DATA = {
       `  <base_stats level="1" exp="0/100" hp="${hp}" mp="${mp}" coin="${coinStr}" the="${s.the}" ma="${s.ma}" tri="${s.tri}" toc="${s.toc}" khi="${s.khi}" />`,
       magicSwordLine,
       loadoutLine,
-      `  <appearance>${escapeXmlAttr(state.appearance)}<\/appearance>`,
+      `  <appearance>${escapeXmlAttr(state.appearance)}</appearance>`,
       `  <personality traits="Thực tế, tò mò, coi trọng đồng đội" speech="Tự nhiên, mạch lạc" />`,
-      `  <backstory>${escapeXmlAttr(state.backstory)}<\/backstory>`,
-      `  <secrets ooc_only="true">${escapeXmlAttr(state.secrets)}<\/secrets>`,
-      `  <bonds>${state.originMode === "Tensei" ? "Gia đình bản địa nơi sinh ra" : "Chưa quen biết ai tại Vatstell"}<\/bonds>`,
-      `<\/character_profile>`,
+      `  <backstory>${escapeXmlAttr(state.backstory)}</backstory>`,
+      `  <secrets ooc_only="true">${escapeXmlAttr(state.secrets)}</secrets>`,
+      `  <bonds>${state.originMode === "Tensei" ? "Gia đình bản địa nơi sinh ra" : "Chưa quen biết ai tại Vatstell"}</bonds>`,
+      `</character_profile>`,
     ].join("\n");
   }
 
@@ -1353,14 +1408,14 @@ window.VATSTELL_DATA = {
     document.getElementById("stat-display").innerHTML = statLabels
       .map(([lbl, val]) => {
         const pct = Math.min(100, Math.round((val / 15) * 100));
-        return `<div class="stat-box"><span>${lbl}<\/span><b>${val}<\/b><div class="stat-mini-track"><div class="stat-mini-fill" style="width:${pct}%"><\/div><\/div><\/div>`;
+        return `<div class="stat-box"><span>${lbl}</span><b>${val}</b><div class="stat-mini-track"><div class="stat-mini-fill" style="width:${pct}%"></div></div></div>`;
       })
       .join("");
 
     document.getElementById("derived-stats").innerHTML =
-      `<span class="derived-pill">HP: ${hp}<\/span>` +
-      `<span class="derived-pill">MP: ${mp}${state.originMode === "Isekai" ? " (Dị ứng Ma lực)" : ""}<\/span>` +
-      `<span class="derived-pill">Nhánh: ${state.originMode}<\/span>`;
+      `<span class="derived-pill">HP: ${hp}</span>` +
+      `<span class="derived-pill">MP: ${mp}${state.originMode === "Isekai" ? " (Dị ứng Ma lực)" : ""}</span>` +
+      `<span class="derived-pill">Nhánh: ${state.originMode}</span>`;
 
     document.getElementById("profile-output").textContent =
       outputFormat === "xml" ? buildCharacterXml(state) : buildCharacterText(state);
@@ -1392,15 +1447,15 @@ window.VATSTELL_DATA = {
 
   // --- Safe Lightweight Markdown Renderer ---
   function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/<\/g, "&lt;").replace(/>/g, "&gt;");
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function formatInline(text) {
     return escapeHtml(text)
-      .replace(/`([^`]+)`/g, "<code>$1<\/code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1<\/strong>")
-      .replace(/\*([^*]+)\*/g, "<em>$1<\/em>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1<\/a>');
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   }
 
   function renderMarkdown(md, tocPrefix) {
@@ -1413,15 +1468,15 @@ window.VATSTELL_DATA = {
     let inTable = false;
     let hCount = 0;
 
-    function closeList() { if (inList) { html.push("<\/ul>"); inList = false; } }
-    function closeTable() { if (inTable) { html.push("<\/tbody><\/table>"); inTable = false; } }
+    function closeList() { if (inList) { html.push("</ul>"); inList = false; } }
+    function closeTable() { if (inTable) { html.push("</tbody></table>"); inTable = false; } }
 
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       if (line.trim().startsWith("```")) {
         closeList(); closeTable();
         if (!inCode) { inCode = true; codeBuf = []; }
-        else { html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "<\/code><\/pre>"); inCode = false; }
+        else { html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>"); inCode = false; }
         continue;
       }
       if (inCode) { codeBuf.push(line); continue; }
@@ -1434,7 +1489,7 @@ window.VATSTELL_DATA = {
         const text = hMatch[2].trim();
         const id = `${tocPrefix}-h-${++hCount}`;
         if (lvl === 2) toc.push({ id, text });
-        html.push(`<h${lvl} id="${id}">${formatInline(text)}<\/h${lvl}>`);
+        html.push(`<h${lvl} id="${id}">${formatInline(text)}</h${lvl}>`);
         continue;
       }
 
@@ -1444,9 +1499,9 @@ window.VATSTELL_DATA = {
         if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
         if (!inTable) {
           inTable = true;
-          html.push("<table><thead><tr>" + cells.map((c) => `<th>${formatInline(c)}<\/th>`).join("") + "<\/tr><\/thead><tbody>");
+          html.push("<table><thead><tr>" + cells.map((c) => `<th>${formatInline(c)}</th>`).join("") + "</tr></thead><tbody>");
         } else {
-          html.push("<tr>" + cells.map((c) => `<td>${formatInline(c)}<\/td>`).join("") + "<\/tr>");
+          html.push("<tr>" + cells.map((c) => `<td>${formatInline(c)}</td>`).join("") + "</tr>");
         }
         continue;
       } else { closeTable(); }
@@ -1454,16 +1509,16 @@ window.VATSTELL_DATA = {
       const liMatch = line.match(/^\s*[-*]\s+(.+)$/) || line.match(/^\s*\d+\.\s+(.+)$/);
       if (liMatch) {
         if (!inList) { html.push("<ul>"); inList = true; }
-        html.push(`<li>${formatInline(liMatch[1])}<\/li>`);
+        html.push(`<li>${formatInline(liMatch[1])}</li>`);
         continue;
       } else { closeList(); }
 
       if (line.trim().startsWith(">")) {
-        html.push(`<blockquote>${formatInline(line.trim().replace(/^>\s?/, ""))}<\/blockquote>`);
+        html.push(`<blockquote>${formatInline(line.trim().replace(/^>\s?/, ""))}</blockquote>`);
         continue;
       }
       if (line.trim() === "") continue;
-      html.push(`<p>${formatInline(line)}<\/p>`);
+      html.push(`<p>${formatInline(line)}</p>`);
     }
     closeList(); closeTable();
     return { html: html.join("\n"), toc };
@@ -1475,7 +1530,7 @@ window.VATSTELL_DATA = {
     const { html, toc } = renderMarkdown(docText, prefix);
     bodyEl.innerHTML = html;
     if (tocEl) {
-      tocEl.innerHTML = toc.map((item) => `<li><a href="#${item.id}">${escapeHtml(item.text)}<\/a><\/li>`).join("");
+      tocEl.innerHTML = toc.map((item) => `<li><a href="#${item.id}">${escapeHtml(item.text)}</a></li>`).join("");
     }
     if (searchId) {
       document.getElementById(searchId).addEventListener("input", (e) => {
@@ -1486,7 +1541,7 @@ window.VATSTELL_DATA = {
         const re = new RegExp(`(${safeQ})`, "gi");
         bodyEl.querySelectorAll("p, li, td, h2, h3").forEach((node) => {
           if (node.textContent.toLowerCase().includes(q.toLowerCase())) {
-            node.innerHTML = node.innerHTML.replace(re, "<mark>$1<\/mark>");
+            node.innerHTML = node.innerHTML.replace(re, "<mark>$1</mark>");
           }
         });
       });
@@ -1519,12 +1574,136 @@ window.VATSTELL_DATA = {
   }
 
   pillsEl.innerHTML = previewKeys
-    .map((k) => `<button type="button" class="preview-pill" data-pkey="${k}">${escapeHtml(DATA.previews[k].title)}<\/button>`)
+    .map((k) => `<button type="button" class="preview-pill" data-pkey="${k}">${escapeHtml(DATA.previews[k].title)}</button>`)
     .join("");
   pillsEl.querySelectorAll(".preview-pill").forEach((btn) => {
     btn.addEventListener("click", () => renderPreview(btn.dataset.pkey));
   });
 
+  // --- Interactive 6-Continent Open-World Atlas ---
+  const CONTINENTS = [
+    {
+      id: "trung_tam",
+      name: "Trung Tâm Lục Địa",
+      rank: "Hạng F–B",
+      lang: "Nhân Ngữ",
+      summary: "Lục địa trù phú nhất với Vương Đô Asura-Vatstell, Lãnh địa Fittoa hậu Đại Tai Họa, Học Viện Ma Pháp Ranoa và Thánh Địa Kiếm Thần phương Bắc.",
+      defaultLoc: "Trung Tâm Lục Địa > Làng Buena & Thị Trấn Roa (Fittoa)",
+      routes: "Cảng Biển Đông ↔ Cảng West Millis-Sol (7 ngày biển · 5 Vàng)",
+      places: [
+        "<strong>Làng Buena &amp; Thị Trấn Roa (F–E):</strong> Khu tái thiết hậu Đại Tai Họa, Quán trọ Sừng Hươu, lý tưởng cho người mới.",
+        "<strong>Vương Đô Asura-Vatstell (E–C):</strong> Kinh thành tráng lệ, đấu đá quý tộc, dạ tiệc và chợ ngầm.",
+        "<strong>Thành Phố Ranoa-Vatstell (D–C):</strong> Học Viện Ma Pháp lớn nhất thế giới — cởi mở với mọi chủng tộc &amp; người Isekai.",
+        "<strong>Thánh Địa Kiếm Thần (C–A):</strong> Vùng núi tuyết phương Bắc, tổng đàn Kiếm Thần Phái."
+      ]
+    },
+    {
+      id: "ma_gioi",
+      name: "Ma Giới Lục Địa",
+      rank: "Hạng C–S",
+      lang: "Ma Ngữ",
+      summary: "Xứ Quỷ Bất Tử đất đỏ cằn cỗi, quái vật hung hãn dày đặc nhưng thù lao Hội Mạo Hiểm Giả cao vượt trội.",
+      defaultLoc: "Ma Giới Lục Địa > Thành Phố Rikarisu",
+      routes: "Cảng Wind ↔ Cảng East Millis-Sol (10 ngày biển · 10–15 Vàng)",
+      places: [
+        "<strong>Thành Phố Rikarisu (C–B):</strong> Pháo đài quanh hố thiên thạch, tụ điểm Ma Tộc và mạo hiểm giả săn tiền thưởng.",
+        "<strong>Làng Migurd (C):</strong> Hẻm núi đá đỏ của tộc Migurd tóc xanh — bậc thầy Ma Pháp Thủy &amp; Thần Giao Cách Cảm.",
+        "<strong>Cảng Wind (C–B):</strong> Cửa biển duy nhất phía Nam Ma Giới vượt sang Thánh Quốc Millis-Sol.",
+        "<strong>Lâu Đài Lãnh Chúa Bất Tử (A–S):</strong> Lãnh địa Ma Vương cổ đại — cực kỳ nguy hiểm."
+      ]
+    },
+    {
+      id: "millis",
+      name: "Thánh Quốc Millis-Sol",
+      rank: "Hạng E–B",
+      lang: "Nhân Ngữ & Thú Ngữ",
+      summary: "Phía Nam là Thánh Đô Millishion huy hoàng của Giáo Hội Thánh Quang (kỳ thị Ma Tộc); phía Bắc là Đại Rừng Mùa Mưa của Thú Nhân.",
+      defaultLoc: "Thánh Quốc Millis-Sol > Thánh Đô Millishion",
+      routes: "Cảng West/East nối Trung Tâm, Ma Giới và Hoang Mạc Begaritt",
+      places: [
+        "<strong>Thánh Đô Millishion (E–C):</strong> Tổng bộ Giáo Hội Thánh Quang, đỉnh cao Trị Liệu &amp; Giải Độc.",
+        "<strong>Cảng West &amp; Cảng East (E–D):</strong> Hải cảng sầm uất xen lẫn hẻm buôn lậu và chợ nô lệ ngầm.",
+        "<strong>Làng Đại Thụ Doldia (D–B):</strong> Làng trên tán cây khổng lồ của Khuyển/Miêu Tộc, ngập lụt 3 tháng mùa mưa."
+      ]
+    },
+    {
+      id: "begaritt",
+      name: "Hoang Mạc Begaritt",
+      rank: "Hạng B–S",
+      lang: "Nhân Ngữ / Cổ Ngữ",
+      summary: "Biển cát rực lửa — Thánh địa của hàng chục Mê Cung cổ đại chứa Ma Thạch quý, cổ khí và Boss Hộ Vệ cấp S.",
+      defaultLoc: "Hoang Mạc Begaritt > Thành Phố Ốc Đảo Rapan",
+      routes: "Cảng Begaritt ↔ Cảng West Millis-Sol (12 ngày biển + 3 ngày sa mạc)",
+      places: [
+        "<strong>Ốc Đảo Rapan (C–B):</strong> Trung tâm giao dịch Ma Thạch, bản đồ Mê Cung và tuyển mộ Tổ Đội.",
+        "<strong>Hầm Mộ Cát Đỏ (Mê Cung C · 5 tầng):</strong> Bẫy đá, Chiến Binh Bộ Xương, Boss Xương Vương.",
+        "<strong>Mê Cung Dịch Chuyển (Mê Cung S · 6 tầng):</strong> Vòng dịch chuyển hỗn loạn &amp; Boss Thủy Long Vương / Hydra.",
+        "<strong>Mê Cung Thánh Tích (Mê Cung S+):</strong> Di tích cổ nhất hoang mạc gắn với bí mật dịch chuyển."
+      ]
+    },
+    {
+      id: "thien_gioi",
+      name: "Thiên Giới Lục Địa",
+      rank: "Hạng B–A",
+      lang: "Thiên Ngữ",
+      summary: "Cao nguyên mây phủ nằm trên vách đá cao hàng nghìn thước, quê hương kiêu hãnh của Thiên Tộc có cánh.",
+      defaultLoc: "Thiên Giới Lục Địa > Thành Phố Cánh Trắng",
+      routes: "Tiếp cận qua đường hầm leo núi hiểm trở hoặc Ma Cụ / tàu bay cổ",
+      places: [
+        "<strong>Thành Phố Cánh Trắng (B–A):</strong> Thủ phủ trên mây của Thiên Tộc, nổi tiếng với Ma Pháp Phong và rèn khí nhẹ."
+      ]
+    },
+    {
+      id: "hai_toc",
+      name: "Hải Tộc Quần Đảo",
+      rank: "Hạng D–A",
+      lang: "Hải Ngữ / Nhân Ngữ",
+      summary: "Vành Đai Biển Lớn do Hải Tộc kiểm soát — huyết mạch giao thương nối mọi lục địa giữa bầy Thủy Quái hạng A–S.",
+      defaultLoc: "Hải Tộc Quần Đảo > Đảo Cảng San Hô",
+      routes: "Trạm trung chuyển hàng hải nối cả 5 lục địa còn lại",
+      places: [
+        "<strong>Đảo Cảng San Hô &amp; Chợ Nổi (D–A):</strong> Bến tàu thương hội, lính đánh thuê biển và giao dịch cổ vật đáy biển."
+      ]
+    }
+  ];
+
+  function renderAtlas(activeId) {
+    const grid = document.getElementById("atlas-grid");
+    const detail = document.getElementById("atlas-detail");
+    if (!grid || !detail) return;
+    grid.innerHTML = CONTINENTS.map((c) => `
+      <button type="button" class="atlas-card ${c.id === activeId ? "active" : ""}" data-cid="${c.id}">
+        <div class="atlas-top"><strong>${escapeHtml(c.name)}</strong><span class="rank-pill">${escapeHtml(c.rank)}</span></div>
+        <div class="atlas-meta">${escapeHtml(c.lang)}</div>
+        <p>${escapeHtml(c.summary)}</p>
+      </button>
+    `).join("");
+
+    grid.querySelectorAll("[data-cid]").forEach((btn) => {
+      btn.addEventListener("click", () => renderAtlas(btn.dataset.cid));
+    });
+
+    const cur = CONTINENTS.find((c) => c.id === activeId) || CONTINENTS[0];
+    detail.innerHTML = `
+      <div class="atlas-detail-head">
+        <div>
+          <h3 style="margin:0">${escapeHtml(cur.name)} <span class="rank-pill" style="vertical-align:middle;margin-left:6px">${escapeHtml(cur.rank)}</span></h3>
+          <div class="atlas-meta" style="margin:4px 0 0">Ngôn ngữ: ${escapeHtml(cur.lang)} · Tuyến đi lại: ${escapeHtml(cur.routes)}</div>
+        </div>
+        <button type="button" class="btn btn-wax" id="btn-atlas-start">Chọn Xuất Phát Tại Đây</button>
+      </div>
+      <div class="atlas-places">${cur.places.map((p) => `<div class="atlas-place">${p}</div>`).join("")}</div>
+    `;
+    document.getElementById("btn-atlas-start").addEventListener("click", () => {
+      const sel = document.getElementById("f-loc");
+      if (sel) sel.value = cur.defaultLoc;
+      renderBuilder();
+      switchTab("builder");
+      showToast(`Đã chọn điểm xuất phát tại ${cur.name}!`);
+    });
+  }
+
+  renderAtlas("trung_tam");
   renderBuilder();
   renderPreview("toast");
 })();
